@@ -1,5 +1,5 @@
-import { useState, type FormEvent, type RefObject } from 'react';
-import { Check, Copy, Mail, Phone, Send } from 'lucide-react';
+import { useEffect, useState, type ChangeEvent, type FormEvent, type RefObject } from 'react';
+import { Check, CheckCircle2, Copy, Link, Mail, Phone, Send, X, AlertCircle } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
 
 interface ContactAndFooterProps {
@@ -7,21 +7,84 @@ interface ContactAndFooterProps {
   onNavigate: (id: string) => void;
 }
 
-interface SubmittedMessage {
+interface ContactFormData {
   name: string;
   email: string;
-  details: string;
-  sentAt: string;
+  subject: string;
+  message: string;
+}
+
+interface ToastState {
+  title: string;
+  description: string;
+  variant: 'default' | 'destructive';
+}
+
+const WEB3FORMS_ACCESS_KEY =
+  import.meta.env.VITE_WEB3FORMS_ACCESS_KEY || 'c2076efe-9e8a-4571-9d88-0752d83e1d24';
+
+function validateContactForm(data: ContactFormData): {
+  success: boolean;
+  data: ContactFormData;
+  errors: Record<string, string>;
+} {
+  const trimmed: ContactFormData = {
+    name: data.name.trim(),
+    email: data.email.trim(),
+    subject: data.subject.trim(),
+    message: data.message.trim(),
+  };
+
+  const errors: Record<string, string> = {};
+
+  if (trimmed.name.length < 1) {
+    errors.name = 'Name is required';
+  } else if (trimmed.name.length > 100) {
+    errors.name = 'Name must be less than 100 characters';
+  }
+
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed.email)) {
+    errors.email = 'Invalid email address';
+  } else if (trimmed.email.length > 255) {
+    errors.email = 'Email must be less than 255 characters';
+  }
+
+  if (trimmed.subject.length < 1) {
+    errors.subject = 'Subject is required';
+  } else if (trimmed.subject.length > 200) {
+    errors.subject = 'Subject must be less than 200 characters';
+  }
+
+  if (trimmed.message.length < 10) {
+    errors.message = 'Message must be at least 10 characters';
+  } else if (trimmed.message.length > 2000) {
+    errors.message = 'Message must be less than 2000 characters';
+  }
+
+  return {
+    success: Object.keys(errors).length === 0,
+    data: trimmed,
+    errors,
+  };
 }
 
 export function ContactAndFooter({ nameInputRef, onNavigate }: ContactAndFooterProps) {
-  const [name, setName] = useState('');
-  const [email, setEmail] = useState('');
-  const [details, setDetails] = useState('');
-  const [error, setError] = useState<string | null>(null);
-  const [submitting, setSubmitting] = useState(false);
-  const [submitted, setSubmitted] = useState<SubmittedMessage | null>(null);
+  const [formData, setFormData] = useState<ContactFormData>({
+    name: '',
+    email: '',
+    subject: '',
+    message: '',
+  });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [toast, setToast] = useState<ToastState | null>(null);
   const [copiedEmail, setCopiedEmail] = useState(false);
+
+  useEffect(() => {
+    if (!toast) return;
+    const timer = setTimeout(() => setToast(null), 5000);
+    return () => clearTimeout(timer);
+  }, [toast]);
 
   const handleCopyEmail = async () => {
     try {
@@ -33,44 +96,111 @@ export function ContactAndFooter({ nameInputRef, onNavigate }: ContactAndFooterP
     }
   };
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    setError(null);
-
-    const trimmedName = name.trim();
-    const trimmedEmail = email.trim();
-    const trimmedDetails = details.trim();
-
-    if (!trimmedName) {
-      setError('Please enter your name.');
-      return;
-    }
-    if (!trimmedEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
-      setError('Please enter a valid email address.');
-      return;
-    }
-    if (trimmedDetails.length < 10) {
-      setError('Please share a brief note about your project or role (at least 10 characters).');
-      return;
-    }
-
-    setSubmitting(true);
-    setTimeout(() => {
-      setSubmitting(false);
-      setSubmitted({
-        name: trimmedName,
-        email: trimmedEmail,
-        details: trimmedDetails,
-        sentAt: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+  const handleChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+    if (errors[name]) {
+      setErrors((prev) => {
+        const next = { ...prev };
+        delete next[name];
+        return next;
       });
-      setName('');
-      setEmail('');
-      setDetails('');
-    }, 350);
+    }
+  };
+
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setErrors({});
+
+    const validation = validateContactForm(formData);
+
+    if (!validation.success) {
+      setErrors(validation.errors);
+      setToast({
+        title: 'Validation Error',
+        description: 'Please check the form and fix any errors.',
+        variant: 'destructive',
+      });
+      return;
+    }
+
+    setIsSubmitting(true);
+
+    try {
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_ACCESS_KEY,
+          name: validation.data.name,
+          email: validation.data.email,
+          subject: validation.data.subject,
+          message: validation.data.message,
+        }),
+      });
+
+      const data = await response.json();
+
+      if (data.success) {
+        setToast({
+          title: 'Message Sent!',
+          description: "Thanks! Your message has been sent — I'll get back to you soon.",
+          variant: 'default',
+        });
+        setFormData({ name: '', email: '', subject: '', message: '' });
+      } else {
+        throw new Error('Submission failed');
+      }
+    } catch {
+      setToast({
+        title: 'Error',
+        description: 'Something went wrong. Please try again or contact me on LinkedIn.',
+        variant: 'destructive',
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
     <>
+      {/* Toast Notification */}
+      {toast && (
+        <div
+          role="status"
+          aria-live="polite"
+          className={`fixed bottom-6 right-6 z-50 max-w-sm w-[calc(100%-3rem)] p-4 rounded-2xl backdrop-blur-2xl shadow-xl border flex items-start gap-3 transition-all ${
+            toast.variant === 'destructive'
+              ? 'bg-white/95 border-[#BA1A1A]/30 text-[#1D1D1F]'
+              : 'bg-white/95 border-[#0071E3]/30 text-[#1D1D1F]'
+          }`}
+        >
+          {toast.variant === 'destructive' ? (
+            <AlertCircle className="w-5 h-5 text-[#BA1A1A] shrink-0 mt-0.5" aria-hidden="true" />
+          ) : (
+            <CheckCircle2 className="w-5 h-5 text-[#0071E3] shrink-0 mt-0.5" aria-hidden="true" />
+          )}
+          <div className="flex-1 min-w-0">
+            <p className="font-title text-sm font-semibold text-[#1D1D1F]">{toast.title}</p>
+            <p className="font-body text-xs text-[#6E6E73] mt-0.5">{toast.description}</p>
+          </div>
+          <button
+            type="button"
+            onClick={() => setToast(null)}
+            aria-label="Dismiss notification"
+            className="text-[#6E6E73] hover:text-[#1D1D1F] p-1 rounded-full cursor-pointer"
+          >
+            <X className="w-4 h-4" />
+          </button>
+        </div>
+      )}
+
       {/* 7. Contact (#F5F5F7) */}
       <section id="contact" className="relative overflow-hidden bg-[#F5F5F7] py-20 lg:py-28">
         <div
@@ -82,177 +212,215 @@ export function ContactAndFooter({ nameInputRef, onNavigate }: ContactAndFooterP
           className="pointer-events-none absolute top-12 right-1/4 w-80 h-80 rounded-full bg-[#F4C6D0]/35 blur-3xl"
         />
 
-        <div className="relative z-10 max-w-5xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-          {/* Left: Contact info & Social icons */}
-          <div className="lg:col-span-5 flex flex-col gap-5 pt-2">
+        <div className="relative z-10 max-w-4xl mx-auto px-6">
+          <div className="flex flex-col items-center text-center gap-3 mb-12">
             <span className="font-label text-xs font-semibold tracking-wider uppercase text-[#6E6E73]">
-              Get in Touch
+              Contact
             </span>
             <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-[#1D1D1F] text-balance">
-              Let&apos;s build something remarkable.
+              Get In Touch
             </h2>
-            <p className="font-body text-base sm:text-lg text-[#2E3642] text-pretty">
-              Available for full-stack MERN roles, software engineering internships, and freelance
-              web builds.
+            <p className="font-body text-base sm:text-lg text-[#6E6E73] text-pretty">
+              Have a project in mind? Let&apos;s work together
             </p>
-
-            <div className="flex flex-col gap-2 text-sm text-[#2E3642] font-mono">
-              <a
-                href={`tel:${PROFILE.phone.replace(/\s+/g, '')}`}
-                className="inline-flex items-center gap-2 hover:text-[#0066CC] transition-colors"
-              >
-                <Phone className="w-4 h-4 text-[#6E6E73]" aria-hidden="true" />
-                <span className="tabular-nums">{PROFILE.phone}</span>
-              </a>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-3 pt-1">
-              <a
-                href={PROFILE.githubUrl}
-                target="_blank"
-                rel="noreferrer"
-                aria-label="GitHub profile"
-                className="w-11 h-11 rounded-full bg-white/75 hover:bg-white backdrop-blur-xl border border-white text-[#1D1D1F] shadow-sm flex items-center justify-center transition-all duration-150 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3]"
-              >
-                <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
-                </svg>
-              </a>
-
-              <a
-                href={PROFILE.linkedinUrl}
-                target="_blank"
-                rel="noreferrer"
-                aria-label="LinkedIn profile"
-                className="w-11 h-11 rounded-full bg-white/75 hover:bg-white backdrop-blur-xl border border-white text-[#1D1D1F] shadow-sm flex items-center justify-center transition-all duration-150 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3]"
-              >
-                <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
-                </svg>
-              </a>
-
-              <a
-                href={`mailto:${PROFILE.email}`}
-                aria-label={`Email ${PROFILE.name}`}
-                className="w-11 h-11 rounded-full bg-white/75 hover:bg-white backdrop-blur-xl border border-white text-[#1D1D1F] shadow-sm flex items-center justify-center transition-all duration-150 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3]"
-              >
-                <Mail className="w-5 h-5" aria-hidden="true" />
-              </a>
-
-              <button
-                type="button"
-                onClick={handleCopyEmail}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white/75 hover:bg-white backdrop-blur-xl border border-white text-xs font-mono font-medium text-[#1D1D1F] shadow-sm transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3]"
-              >
-                {copiedEmail ? (
-                  <>
-                    <Check className="w-3.5 h-3.5 text-[#0071E3]" aria-hidden="true" />
-                    <span>Copied {PROFILE.email}</span>
-                  </>
-                ) : (
-                  <>
-                    <Copy className="w-3.5 h-3.5 text-[#6E6E73]" aria-hidden="true" />
-                    <span>{PROFILE.email}</span>
-                  </>
-                )}
-              </button>
-            </div>
           </div>
 
-          {/* Right: Glass Contact Form */}
-          <div className="lg:col-span-7 p-8 rounded-[32px] bg-white/70 backdrop-blur-2xl border border-white shadow-lg">
-            {submitted ? (
-              <div className="flex flex-col items-start gap-4 py-4">
-                <span className="w-11 h-11 rounded-full bg-[#0071E3]/10 text-[#0071E3] flex items-center justify-center">
-                  <Check className="w-5 h-5" aria-hidden="true" />
-                </span>
-                <div className="flex flex-col gap-1">
-                  <h3 className="font-title text-xl font-semibold text-[#1D1D1F]">
-                    Message received, {submitted.name}.
-                  </h3>
-                  <p className="font-body text-[15px] text-[#6E6E73]">
-                    Thanks for reaching out at {submitted.sentAt}. I&apos;ll reply to{' '}
-                    <span className="font-mono text-xs text-[#1D1D1F]">{submitted.email}</span>{' '}
-                    within 24 hours.
-                  </p>
-                </div>
-                <div className="w-full p-4 rounded-2xl bg-[#F5F5F7] border border-[#D2D2D7]/50 text-sm text-[#2E3642]">
-                  {submitted.details}
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setSubmitted(null)}
-                  className="inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-[#1D1D1F] hover:bg-black text-white font-label text-sm font-medium transition-colors cursor-pointer"
-                >
-                  Send another message
-                </button>
-              </div>
-            ) : (
-              <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">
-                <label className="flex flex-col gap-1.5">
-                  <span className="font-label text-sm font-medium text-[#1D1D1F]">Your name</span>
+          <div className="grid md:grid-cols-2 gap-8 items-start">
+            {/* Left: Web3Forms Contact Card */}
+            <div className="p-6 sm:p-8 rounded-[32px] bg-white/75 backdrop-blur-2xl border border-white shadow-lg">
+              <form onSubmit={handleSubmit} noValidate className="space-y-5">
+                <div className="space-y-1.5">
+                  <label
+                    htmlFor="name"
+                    className="block font-label text-sm font-medium text-[#1D1D1F]"
+                  >
+                    Name
+                  </label>
                   <input
                     ref={nameInputRef}
+                    id="name"
+                    name="name"
                     type="text"
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    placeholder="Alex Rivera"
-                    className="w-full px-4 py-3 rounded-2xl bg-white/80 border border-[#D2D2D7] text-[#1D1D1F] placeholder-[#6E6E73] font-body text-[15px] focus:border-[#0071E3] focus:ring-2 focus:ring-[#0071E3]/25 focus:outline-none"
+                    value={formData.name}
+                    onChange={handleChange}
+                    placeholder="Your name"
+                    className={`w-full px-4 py-3 rounded-2xl bg-white/85 border text-[#1D1D1F] placeholder-[#6E6E73] font-body text-[15px] focus:outline-none focus:ring-2 ${
+                      errors.name
+                        ? 'border-[#BA1A1A] focus:border-[#BA1A1A] focus:ring-[#BA1A1A]/20'
+                        : 'border-[#D2D2D7] focus:border-[#0071E3] focus:ring-[#0071E3]/25'
+                    }`}
                   />
-                </label>
+                  {errors.name && (
+                    <p className="text-xs font-medium text-[#BA1A1A]">{errors.name}</p>
+                  )}
+                </div>
 
-                <label className="flex flex-col gap-1.5">
-                  <span className="font-label text-sm font-medium text-[#1D1D1F]">
-                    Email address
-                  </span>
-                  <div className="relative flex items-center">
-                    <Mail
-                      aria-hidden="true"
-                      className="w-4 h-4 absolute left-4 text-[#6E6E73] pointer-events-none"
-                    />
-                    <input
-                      type="email"
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      placeholder="alex@company.com"
-                      inputMode="email"
-                      className="w-full pl-11 pr-4 py-3 rounded-2xl bg-white/80 border border-[#D2D2D7] text-[#1D1D1F] placeholder-[#6E6E73] font-body text-[15px] focus:border-[#0071E3] focus:ring-2 focus:ring-[#0071E3]/25 focus:outline-none"
-                    />
-                  </div>
-                </label>
-
-                <label className="flex flex-col gap-1.5">
-                  <span className="font-label text-sm font-medium text-[#1D1D1F]">
-                    Project details
-                  </span>
-                  <textarea
-                    rows={4}
-                    value={details}
-                    onChange={(e) => setDetails(e.target.value)}
-                    placeholder="Tell me about your product, timeline, or role..."
-                    className="w-full px-4 py-3 rounded-2xl bg-white/80 border border-[#D2D2D7] text-[#1D1D1F] placeholder-[#6E6E73] font-body text-[15px] focus:border-[#0071E3] focus:ring-2 focus:ring-[#0071E3]/25 focus:outline-none resize-none"
-                  />
-                </label>
-
-                {error && (
-                  <p
-                    role="alert"
-                    className="text-sm font-medium text-[#BA1A1A] bg-[#BA1A1A]/10 px-4 py-2.5 rounded-xl"
+                <div className="space-y-1.5">
+                  <label
+                    htmlFor="email"
+                    className="block font-label text-sm font-medium text-[#1D1D1F]"
                   >
-                    {error}
-                  </p>
-                )}
+                    Email
+                  </label>
+                  <input
+                    id="email"
+                    name="email"
+                    type="email"
+                    inputMode="email"
+                    value={formData.email}
+                    onChange={handleChange}
+                    placeholder="your.email@example.com"
+                    className={`w-full px-4 py-3 rounded-2xl bg-white/85 border text-[#1D1D1F] placeholder-[#6E6E73] font-body text-[15px] focus:outline-none focus:ring-2 ${
+                      errors.email
+                        ? 'border-[#BA1A1A] focus:border-[#BA1A1A] focus:ring-[#BA1A1A]/20'
+                        : 'border-[#D2D2D7] focus:border-[#0071E3] focus:ring-[#0071E3]/25'
+                    }`}
+                  />
+                  {errors.email && (
+                    <p className="text-xs font-medium text-[#BA1A1A]">{errors.email}</p>
+                  )}
+                </div>
+
+                <div className="space-y-1.5">
+                  <label
+                    htmlFor="subject"
+                    className="block font-label text-sm font-medium text-[#1D1D1F]"
+                  >
+                    Subject
+                  </label>
+                  <input
+                    id="subject"
+                    name="subject"
+                    type="text"
+                    value={formData.subject}
+                    onChange={handleChange}
+                    placeholder="What's this about?"
+                    className={`w-full px-4 py-3 rounded-2xl bg-white/85 border text-[#1D1D1F] placeholder-[#6E6E73] font-body text-[15px] focus:outline-none focus:ring-2 ${
+                      errors.subject
+                        ? 'border-[#BA1A1A] focus:border-[#BA1A1A] focus:ring-[#BA1A1A]/20'
+                        : 'border-[#D2D2D7] focus:border-[#0071E3] focus:ring-[#0071E3]/25'
+                    }`}
+                  />
+                  {errors.subject && (
+                    <p className="text-xs font-medium text-[#BA1A1A]">{errors.subject}</p>
+                  )}
+                </div>
+
+                <div className="space-y-1.5">
+                  <label
+                    htmlFor="message"
+                    className="block font-label text-sm font-medium text-[#1D1D1F]"
+                  >
+                    Message
+                  </label>
+                  <textarea
+                    id="message"
+                    name="message"
+                    rows={5}
+                    value={formData.message}
+                    onChange={handleChange}
+                    placeholder="Your message..."
+                    className={`w-full px-4 py-3 rounded-2xl bg-white/85 border text-[#1D1D1F] placeholder-[#6E6E73] font-body text-[15px] focus:outline-none focus:ring-2 resize-none ${
+                      errors.message
+                        ? 'border-[#BA1A1A] focus:border-[#BA1A1A] focus:ring-[#BA1A1A]/20'
+                        : 'border-[#D2D2D7] focus:border-[#0071E3] focus:ring-[#0071E3]/25'
+                    }`}
+                  />
+                  {errors.message && (
+                    <p className="text-xs font-medium text-[#BA1A1A]">{errors.message}</p>
+                  )}
+                </div>
 
                 <button
                   type="submit"
-                  disabled={submitting}
-                  className="mt-1 w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-gradient-to-r from-[#0066CC] to-[#5E5CE6] text-white font-label text-sm font-medium shadow-md hover:shadow-lg transition-all duration-150 disabled:opacity-70 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3]"
+                  disabled={isSubmitting}
+                  className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-gradient-to-r from-[#0066CC] to-[#5E5CE6] hover:opacity-95 text-white font-label text-sm font-medium shadow-md hover:shadow-lg transition-all duration-150 disabled:opacity-70 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3]"
                 >
                   <Send className="w-4 h-4" aria-hidden="true" />
-                  <span>{submitting ? 'Sending Message...' : 'Send Message'}</span>
+                  <span>{isSubmitting ? 'Sending...' : 'Send Message'}</span>
                 </button>
               </form>
-            )}
+            </div>
+
+            {/* Right: Direct Contact Cards */}
+            <div className="space-y-6">
+              <div className="p-6 rounded-[28px] bg-white/75 hover:bg-white/90 backdrop-blur-2xl border border-white shadow-md hover:shadow-lg transition-all">
+                <div className="flex items-center justify-between gap-4">
+                  <div className="flex items-center gap-4 min-w-0">
+                    <div className="w-12 h-12 rounded-2xl bg-[#0071E3]/10 text-[#0071E3] flex items-center justify-center shrink-0">
+                      <Mail className="h-6 w-6" aria-hidden="true" />
+                    </div>
+                    <div className="min-w-0">
+                      <h3 className="font-title font-semibold text-[#1D1D1F] mb-0.5">Email</h3>
+                      <a
+                        href={`mailto:${PROFILE.email}`}
+                        className="text-sm text-[#0066CC] hover:underline font-mono break-all"
+                      >
+                        {PROFILE.email}
+                      </a>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={handleCopyEmail}
+                    aria-label="Copy email address"
+                    className="w-9 h-9 rounded-full bg-[#F5F5F7] hover:bg-[#EAEAEF] text-[#1D1D1F] flex items-center justify-center shrink-0 transition-colors cursor-pointer"
+                  >
+                    {copiedEmail ? (
+                      <Check className="w-4 h-4 text-[#0071E3]" />
+                    ) : (
+                      <Copy className="w-4 h-4 text-[#6E6E73]" />
+                    )}
+                  </button>
+                </div>
+              </div>
+
+              <div className="p-6 rounded-[28px] bg-white/75 hover:bg-white/90 backdrop-blur-2xl border border-white shadow-md hover:shadow-lg transition-all">
+                <div className="flex items-center gap-4">
+                  <div className="w-12 h-12 rounded-2xl bg-[#0071E3]/10 text-[#0071E3] flex items-center justify-center shrink-0">
+                    <Link className="h-6 w-6" aria-hidden="true" />
+                  </div>
+                  <div>
+                    <h3 className="font-title font-semibold text-[#1D1D1F] mb-0.5">LinkedIn</h3>
+                    <a
+                      href={PROFILE.linkedinUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-sm text-[#0066CC] hover:underline font-medium"
+                    >
+                      Connect with me
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <div className="p-6 rounded-[28px] bg-white/75 hover:bg-white/90 backdrop-blur-2xl border border-white shadow-md hover:shadow-lg transition-all">
+                <div className="flex items-center gap-4">
+                  <div className="w-12 h-12 rounded-2xl bg-[#0071E3]/10 text-[#0071E3] flex items-center justify-center shrink-0">
+                    <Phone className="h-6 w-6" aria-hidden="true" />
+                  </div>
+                  <div>
+                    <h3 className="font-title font-semibold text-[#1D1D1F] mb-0.5">Phone</h3>
+                    <a
+                      href={`tel:${PROFILE.phone.replace(/\s+/g, '')}`}
+                      className="text-sm text-[#0066CC] hover:underline font-mono tabular-nums"
+                    >
+                      {PROFILE.phone}
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <div className="p-6 rounded-[28px] bg-white/50 border border-[#D2D2D7]/60">
+                <h3 className="font-title font-semibold text-[#1D1D1F] mb-2">
+                  Alternative Contact
+                </h3>
+                <p className="text-sm leading-6 text-[#6E6E73]">
+                  Prefer a quick message? Feel free to reach out via LinkedIn or email directly. I
+                  typically respond within 24 hours.
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -344,7 +512,7 @@ export function ContactAndFooter({ nameInputRef, onNavigate }: ContactAndFooterP
               <a
                 href={PROFILE.githubUrl}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="font-body text-xs text-[#6E6E73] hover:text-[#1D1D1F]"
               >
                 {PROFILE.githubLabel}
@@ -352,10 +520,10 @@ export function ContactAndFooter({ nameInputRef, onNavigate }: ContactAndFooterP
               <a
                 href={PROFILE.linkedinUrl}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="font-body text-xs text-[#6E6E73] hover:text-[#1D1D1F]"
               >
-                {PROFILE.linkedinLabel}
+                LinkedIn
               </a>
               <a
                 href={`mailto:${PROFILE.email}`}
