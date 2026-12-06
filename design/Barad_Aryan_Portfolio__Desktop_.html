@@ -1,0 +1,747 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Barad Aryan — Full-Stack MERN Developer</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="73201ca30290764d===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'apple-blue': '#0071E3',
+        'apple-blue-hover': '#0077ED',
+        'link-blue': '#0066CC',
+        'glow-sky': '#8EC5F0',
+        'glow-indigo': '#5E5CE6',
+        'glow-blush': '#F4C6D0',
+        'glow-citrus': '#E8E36A',
+        'glow-starlight': '#F0E6D2',
+        'metal-silver': '#D2D2D7',
+        'metal-midnight': '#2E3642',
+        'space-black': '#1C1C1E',
+        'canvas-gray': '#F5F5F7',
+        'canvas-white': '#FFFFFF',
+        'dark-hero': '#000000',
+        'dark-elevated': '#1D1D1F',
+        'light-primary': '#0066CC',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0071E3',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#5E5CE6',
+        'light-on-secondary': '#FFFFFF',
+        'light-background': '#F5F5F7',
+        'light-on-background': '#1D1D1F',
+        'light-surface': '#F5F5F7',
+        'light-on-surface': '#1D1D1F',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F5F7',
+        'light-surface-container': '#EAEAEF',
+        'light-on-surface-variant': '#6E6E73',
+        'light-outline': '#D2D2D7',
+        'light-outline-variant': '#E5E5EA',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'dark-primary': '#438FFF',
+        'dark-on-primary': '#001B3F',
+        'dark-background': '#000000',
+        'dark-on-background': '#F5F5F7',
+        'dark-surface': '#1D1D1F',
+        'dark-on-surface': '#F5F5F7',
+        'dark-surface-container-lowest': '#000000',
+        'dark-surface-container-low': '#1C1C1E',
+        'dark-surface-container': '#2C2C2E',
+        'dark-on-surface-variant': '#A1A1A6',
+        'dark-outline': '#424245',
+        'dark-outline-variant': '#2E3642',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-y': '80px',
+        'section-y-lg': '112px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '68px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-md': ['48px', { lineHeight: '54px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.75px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'pill-tap': '150ms',
+        'card-hover': '220ms',
+        'section-reveal': '400ms',
+      },
+      transitionDelay: {
+        'pill-tap': '0ms',
+        'card-hover': '0ms',
+        'section-reveal': '0ms',
+      },
+      transitionTimingFunction: {
+        'pill-tap': 'cubic-bezier(0.25, 0.1, 0.25, 1)',
+        'card-hover': 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+        'section-reveal': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-canvas-gray text-light-on-surface font-body antialiased selection:bg-apple-blue selection:text-canvas-white">
+
+  <div class="min-h-screen flex flex-col">
+
+    <!-- 1. Sticky Glass Navbar -->
+    <header class="sticky top-0 z-50 w-full bg-canvas-white/75 backdrop-blur-2xl border-b border-metal-silver/60">
+      <div class="max-w-6xl mx-auto px-page-margin h-16 flex items-center justify-between gap-gutter-lg">
+        <a href="#home" class="flex items-center gap-gutter-sm text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-apple-blue rounded-full px-1">
+          <span class="w-8 h-8 rounded-full bg-dark-elevated text-canvas-white flex items-center justify-center font-headline text-label-sm">BA</span>
+          <span class="font-headline text-title-lg tracking-tight">Barad Aryan</span>
+        </a>
+
+        <nav aria-label="Primary navigation" class="flex items-center gap-gutter-xl">
+          <a href="#home" class="font-label text-label-lg text-light-on-surface hover:text-apple-blue transition-colors duration-pill-tap">Home</a>
+          <a href="#about" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-pill-tap">About</a>
+          <a href="#skills" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-pill-tap">Skills</a>
+          <a href="#projects" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-pill-tap">Projects</a>
+          <a href="#contact" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-pill-tap">Contact</a>
+        </nav>
+
+        <a href="#contact" data-component-id="button-nav-cta" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center px-gutter-md py-2 rounded-full bg-apple-blue hover:bg-apple-blue-hover text-canvas-white font-label text-label-lg transition-colors duration-pill-tap ease-pill-tap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-apple-blue focus-visible:ring-offset-2">
+          <span data-design-text-token="label-lg">Hire Me</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- 2. Hero Section (Dark Contrast #000000 to #1D1D1F) -->
+      <section id="home" class="relative overflow-hidden bg-gradient-to-b from-dark-hero via-space-black to-dark-elevated text-dark-on-surface py-section-y-lg">
+        <!-- Ambient blurred orbs behind dark glass -->
+        <div aria-hidden="true" class="pointer-events-none absolute -top-24 left-1/4 w-96 h-96 rounded-full bg-glow-sky/20 blur-3xl"></div>
+        <div aria-hidden="true" class="pointer-events-none absolute top-32 right-1/4 w-96 h-96 rounded-full bg-glow-indigo/25 blur-3xl"></div>
+
+        <div class="relative z-10 max-w-5xl mx-auto px-page-margin flex flex-col items-center text-center gap-gutter-lg">
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-full bg-canvas-white/10 backdrop-blur-xl border border-canvas-white/15 font-label text-label-sm uppercase text-glow-sky">
+            Full-Stack MERN Engineer
+          </span>
+
+          <h1 class="font-display text-display-lg text-dark-on-surface text-balance max-w-4xl">
+            Hi, I&#39;m Barad Aryan. I build full-stack web experiences.
+          </h1>
+
+          <p class="font-body text-body-lg text-dark-on-surface-variant text-pretty max-w-2xl">
+            Architecting fast, accessible React &amp; Next.js interfaces backed by resilient Node.js, Express, and MongoDB services.
+          </p>
+
+          <div class="flex flex-wrap items-center justify-center gap-gutter-lg pt-gutter-xs">
+            <a href="#projects" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-apple-blue hover:bg-apple-blue-hover text-canvas-white font-label text-label-lg transition-colors duration-pill-tap ease-pill-tap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-apple-blue">
+              <span data-design-text-token="label-lg">View Projects</span>
+            </a>
+
+            <a href="#experience" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-3 rounded-full text-glow-sky hover:text-canvas-white font-label text-label-lg transition-colors duration-pill-tap">
+              <span data-design-text-token="label-lg">Download Resume</span>
+              <span class="material-symbols-outlined text-label-lg" aria-hidden="true">chevron_right</span>
+            </a>
+          </div>
+
+          <!-- Floating Glass Device Mockup -->
+          <div class="mt-gutter-xl w-full max-w-4xl p-gutter-md rounded-xl bg-canvas-white/10 backdrop-blur-2xl border border-canvas-white/20 shadow-2xl">
+            <div class="flex items-center gap-gutter-sm px-gutter-sm pb-gutter-md">
+              <span class="w-3 h-3 rounded-full bg-glow-blush/80" aria-hidden="true"></span>
+              <span class="w-3 h-3 rounded-full bg-glow-citrus/80" aria-hidden="true"></span>
+              <span class="w-3 h-3 rounded-full bg-glow-sky/80" aria-hidden="true"></span>
+              <div class="ml-gutter-md px-gutter-md py-1 rounded-full bg-canvas-white/10 border border-canvas-white/10 font-mono text-mono-sm text-dark-on-surface">
+                cloudpulse.baradaryan.dev
+              </div>
+            </div>
+            <div class="overflow-hidden rounded-lg border border-canvas-white/15 bg-space-black">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrC45WJaO9ju3CZ4uWzy8b0q5Mn4Q8JtRDsKcRd8oUC94qwepN9QWahysugZms5TxVS0fN-OgZsTlJYasDJPboes1HCV-i-gPLi9UKYqqTs8ZggJ01bYRps4elA6v_tOa1sUtj1h7gQ7Yv-mj4TLzLRDefJifMf57mXrRvqV9vqIHp-DaxgxG-txJ8y4XI1M5PxSYm-0iVHUmOzbtYJzQ0IvgXsvOFV6yNhVPs0-7fKxJ_czrlsQmIBY2s6a" alt="CloudPulse full-stack analytics dashboard running inside a glass browser frame" class="w-full aspect-video object-cover" data-stitch-original-src="fbd594638ceaca48===../../images/hero_mockup_screen.jpg">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Explore My Work (#F5F5F7) -->
+      <section id="projects" class="relative overflow-hidden bg-canvas-gray py-section-y-lg">
+        <!-- Ambient color orbs behind light glass -->
+        <div aria-hidden="true" class="pointer-events-none absolute top-24 -left-24 w-96 h-96 rounded-full bg-glow-sky/35 blur-3xl"></div>
+        <div aria-hidden="true" class="pointer-events-none absolute bottom-16 right-0 w-96 h-96 rounded-full bg-glow-blush/40 blur-3xl"></div>
+        <div aria-hidden="true" class="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 w-80 h-80 rounded-full bg-glow-indigo/20 blur-3xl"></div>
+
+        <div class="relative z-10 max-w-6xl mx-auto px-page-margin flex flex-col gap-gutter-xl">
+          <div class="flex flex-col items-center text-center gap-gutter-md">
+            <span class="font-label text-label-sm uppercase text-light-on-surface-variant">Selected Builds</span>
+            <h2 class="font-display text-display-md text-light-on-surface text-balance">Explore my work.</h2>
+            <p class="font-body text-body-lg text-light-on-surface-variant max-w-2xl text-pretty">
+              Production web applications engineered end-to-end—from MongoDB schemas and REST/GraphQL APIs to fluid React interfaces.
+            </p>
+          </div>
+
+          <!-- Color-Swatch Category Filter Pills -->
+          <div role="group" aria-label="Filter projects by category" class="flex flex-wrap items-center justify-center gap-gutter-md">
+            <button type="button" data-filter="all" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="true" class="filter-pill inline-flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-full bg-dark-elevated text-canvas-white font-label text-label-lg shadow-sm transition-all duration-pill-tap ease-pill-tap">
+              <span class="w-3.5 h-3.5 rounded-full bg-metal-silver border border-canvas-white/50" aria-hidden="true"></span>
+              <span data-design-text-token="label-lg">Silver · All</span>
+            </button>
+
+            <button type="button" data-filter="frontend" data-component-id="chip-filter-unselected" data-component-type="chip" data-component-variant="filter" aria-pressed="false" class="filter-pill inline-flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-full bg-canvas-white/70 hover:bg-canvas-white backdrop-blur-xl border border-metal-silver/70 text-light-on-surface font-label text-label-lg transition-all duration-pill-tap ease-pill-tap">
+              <span class="w-3.5 h-3.5 rounded-full bg-glow-blush border border-metal-silver/50" aria-hidden="true"></span>
+              <span data-design-text-token="label-lg">Blush · Frontend</span>
+            </button>
+
+            <button type="button" data-filter="motion" data-component-id="chip-filter-unselected" data-component-type="chip" data-component-variant="filter" aria-pressed="false" class="filter-pill inline-flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-full bg-canvas-white/70 hover:bg-canvas-white backdrop-blur-xl border border-metal-silver/70 text-light-on-surface font-label text-label-lg transition-all duration-pill-tap ease-pill-tap">
+              <span class="w-3.5 h-3.5 rounded-full bg-glow-citrus border border-metal-silver/50" aria-hidden="true"></span>
+              <span data-design-text-token="label-lg">Citrus · 3D &amp; Motion</span>
+            </button>
+
+            <button type="button" data-filter="backend" data-component-id="chip-filter-unselected" data-component-type="chip" data-component-variant="filter" aria-pressed="false" class="filter-pill inline-flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-full bg-canvas-white/70 hover:bg-canvas-white backdrop-blur-xl border border-metal-silver/70 text-light-on-surface font-label text-label-lg transition-all duration-pill-tap ease-pill-tap">
+              <span class="w-3.5 h-3.5 rounded-full bg-glow-indigo border border-metal-silver/50" aria-hidden="true"></span>
+              <span data-design-text-token="label-lg">Indigo · Backend &amp; API</span>
+            </button>
+          </div>
+
+          <!-- Project Cards Grid -->
+          <div class="grid grid-cols-2 gap-gutter-lg items-stretch">
+
+            <!-- Project 1 -->
+            <article data-category="backend" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="project-card h-full p-gutter-lg rounded-xl bg-canvas-white/65 hover:bg-canvas-white/85 backdrop-blur-2xl border border-canvas-white shadow-lg flex flex-col justify-between gap-gutter-md transition-all duration-card-hover ease-card-hover hover:-translate-y-1">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="overflow-hidden rounded-md bg-canvas-gray aspect-video">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBec2sfC6IC0sPPDBdDoUkeDm0m7LT56dmuDGjzYrisp3OxpZWi6aNt3A4M9GJkdS79xhNUpezwDpSjYslO6HEQQTCH6GNNGb3wYMSQ_hljewxrlQRwXEi3grjOLzZfQW8deV1tB8q7jiK3Hhpp_JLrrf4oNTQGRn-kU45HDuw7Lnk2QE1MK9lp_-rWjM6SRjdxyuRGRWEqgxJCJMGnmi2BDlbmrPhlveIv5AJlxBuL0l7_46_3D6VcR6SI" alt="CloudPulse real-time telemetry dashboard" class="w-full h-full object-cover" data-stitch-original-src="a5043d35be59f04e===../../images/project_cloudpulse.jpg">
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">CloudPulse Telemetry</h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                    Sub-second infrastructure metrics platform handling 15k events/min via WebSockets and MongoDB time-series collections.
+                  </p>
+                </div>
+                <div class="flex flex-wrap gap-gutter-sm">
+                  <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="inline-flex items-center px-3 py-1 rounded-full bg-canvas-white/80 border border-metal-silver/60 text-light-on-surface font-mono text-mono-sm">Next.js</span>
+                  <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="inline-flex items-center px-3 py-1 rounded-full bg-canvas-white/80 border border-metal-silver/60 text-light-on-surface font-mono text-mono-sm">Node.js</span>
+                  <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="inline-flex items-center px-3 py-1 rounded-full bg-canvas-white/80 border border-metal-silver/60 text-light-on-surface font-mono text-mono-sm">MongoDB</span>
+                </div>
+              </div>
+              <footer class="flex items-center gap-gutter-lg pt-gutter-sm border-t border-metal-silver/40">
+                <a href="#contact" data-design-text-token="label-lg" class="font-label text-label-lg text-link-blue hover:underline inline-flex items-center gap-gutter-xs">
+                  <span>Learn more</span>
+                  <span class="material-symbols-outlined text-label-lg" aria-hidden="true">chevron_right</span>
+                </a>
+                <a href="#contact" data-design-text-token="label-lg" class="font-label text-label-lg text-link-blue hover:underline inline-flex items-center gap-gutter-xs">
+                  <span>Live demo</span>
+                  <span class="material-symbols-outlined text-label-lg" aria-hidden="true">north_east</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- Project 2 -->
+            <article data-category="frontend" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="project-card h-full p-gutter-lg rounded-xl bg-canvas-white/65 hover:bg-canvas-white/85 backdrop-blur-2xl border border-canvas-white shadow-lg flex flex-col justify-between gap-gutter-md transition-all duration-card-hover ease-card-hover hover:-translate-y-1">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="overflow-hidden rounded-md bg-canvas-gray aspect-video">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrAq7573-9xqB9J0bbq3o3OO0E3R24_PYdtTTbPs8g0kfHeTraSpsWpY5xa-3Z5c9zRMgqVqN1etZUrsLDms7kJaoHP75KxCAJJsie7_vnv_KH56AzBGBS7yL9pI3L5Rs0Yge_9IhwiU0njLjIzEWG_bjuA9wFj1zCt2BY47cMfXVobPFcWg5KDJO1_dzLDu4ZKo8DgavnoKGHFVK7ysMr7yfI52wG7R5RfsTf4WGqKPn7rjj_r8BYaweCzKY6R2NIw" alt="Veloce headless commerce storefront" class="w-full h-full object-cover" data-stitch-original-src="4b6e0f388e217bd1===../../images/project_veloce_commerce.jpg">
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Veloce Headless Store</h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                    Minimalist commerce storefront with optimistic cart state, Stripe webhooks, and 99 Lighthouse performance score.
+                  </p>
+                </div>
+                <div class="flex flex-wrap gap-gutter-sm">
+                  <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="inline-flex items-center px-3 py-1 rounded-full bg-canvas-white/80 border border-metal-silver/60 text-light-on-surface font-mono text-mono-sm">React 19</span>
+                  <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="inline-flex items-center px-3 py-1 rounded-full bg-canvas-white/80 border border-metal-silver/60 text-light-on-surface font-mono text-mono-sm">Express</span>
+                  <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="inline-flex items-center px-3 py-1 rounded-full bg-canvas-white/80 border border-metal-silver/60 text-light-on-surface font-mono text-mono-sm">Tailwind</span>
+                </div>
+              </div>
+              <footer class="flex items-center gap-gutter-lg pt-gutter-sm border-t border-metal-silver/40">
+                <a href="#contact" data-design-text-token="label-lg" class="font-label text-label-lg text-link-blue hover:underline inline-flex items-center gap-gutter-xs">
+                  <span>Learn more</span>
+                  <span class="material-symbols-outlined text-label-lg" aria-hidden="true">chevron_right</span>
+                </a>
+                <a href="#contact" data-design-text-token="label-lg" class="font-label text-label-lg text-link-blue hover:underline inline-flex items-center gap-gutter-xs">
+                  <span>Live demo</span>
+                  <span class="material-symbols-outlined text-label-lg" aria-hidden="true">north_east</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- Project 3 -->
+            <article data-category="motion" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="project-card h-full p-gutter-lg rounded-xl bg-canvas-white/65 hover:bg-canvas-white/85 backdrop-blur-2xl border border-canvas-white shadow-lg flex flex-col justify-between gap-gutter-md transition-all duration-card-hover ease-card-hover hover:-translate-y-1">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="overflow-hidden rounded-md bg-canvas-gray aspect-video">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBwT5zKAVkM55Jj1nZH368dx-IN5xeTzAKRgctYxIMBf_tHT3VNjxPv-ZCdjqnTJqLjAJ81SJzJpqLimHoO8itbVtIEMdTr2WsUmozTg72QOhGTgg_z2ZnjVkiN3uXlBge7NaDTvDwdeXJsCqKSCNrLGqolGhtvTcoHPoapfWwoWcfHCLXk3DKhq1REcMYivKljv5GQWvkRi6iFZuSJOPMcXfSFYY6SxeZuqfKoG0GkDl6udcQi4OhQoMb0-Mg" alt="Orbit 3D collaborative spatial canvas" class="w-full h-full object-cover" data-stitch-original-src="572b1adff4cf08e3===../../images/project_orbit_collab.jpg">
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Orbit Spatial Canvas</h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                    Interactive 3D product configurator and multiplayer whiteboard powered by Three.js, GSAP timelines, and Socket.io.
+                  </p>
+                </div>
+                <div class="flex flex-wrap gap-gutter-sm">
+                  <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="inline-flex items-center px-3 py-1 rounded-full bg-canvas-white/80 border border-metal-silver/60 text-light-on-surface font-mono text-mono-sm">Three.js</span>
+                  <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="inline-flex items-center px-3 py-1 rounded-full bg-canvas-white/80 border border-metal-silver/60 text-light-on-surface font-mono text-mono-sm">GSAP</span>
+                  <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="inline-flex items-center px-3 py-1 rounded-full bg-canvas-white/80 border border-metal-silver/60 text-light-on-surface font-mono text-mono-sm">React</span>
+                </div>
+              </div>
+              <footer class="flex items-center gap-gutter-lg pt-gutter-sm border-t border-metal-silver/40">
+                <a href="#contact" data-design-text-token="label-lg" class="font-label text-label-lg text-link-blue hover:underline inline-flex items-center gap-gutter-xs">
+                  <span>Learn more</span>
+                  <span class="material-symbols-outlined text-label-lg" aria-hidden="true">chevron_right</span>
+                </a>
+                <a href="#contact" data-design-text-token="label-lg" class="font-label text-label-lg text-link-blue hover:underline inline-flex items-center gap-gutter-xs">
+                  <span>Live demo</span>
+                  <span class="material-symbols-outlined text-label-lg" aria-hidden="true">north_east</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- Project 4 -->
+            <article data-category="backend" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="project-card h-full p-gutter-lg rounded-xl bg-canvas-white/65 hover:bg-canvas-white/85 backdrop-blur-2xl border border-canvas-white shadow-lg flex flex-col justify-between gap-gutter-md transition-all duration-card-hover ease-card-hover hover:-translate-y-1">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="overflow-hidden rounded-md bg-canvas-gray aspect-video">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrDo914ic7kmyNHyuK0n0cWWP1zEMUwn1DtmBP5ivwrnxT2AEF3ipr1EyWscMHIcZOQ7Q50uC0HTRBLMTECsrTDL_FfE2hU35-zug6s4GE5bfsiVk3P2b5aTQEKN3Tzszn5ALHThf7Qrc_QeIMMCF_KMLPKs1YBsTMOa5J4_0hdUWoW6y2vTL2czF87h1-YHAPCJpn-IGQvq7px2FiUAMip8zuQr7AuSlm5Q3TztJvPnQ6ldTHXCxASYuIHS43Y" alt="Monarch API gateway and query profiler" class="w-full h-full object-cover" data-stitch-original-src="ab1a608da7892436===../../images/project_monarch_api.jpg">
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Monarch API Gateway</h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                    Rate-limited developer gateway with JWT rotation, Redis caching, and automated MongoDB query latency profiling.
+                  </p>
+                </div>
+                <div class="flex flex-wrap gap-gutter-sm">
+                  <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="inline-flex items-center px-3 py-1 rounded-full bg-canvas-white/80 border border-metal-silver/60 text-light-on-surface font-mono text-mono-sm">Express</span>
+                  <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="inline-flex items-center px-3 py-1 rounded-full bg-canvas-white/80 border border-metal-silver/60 text-light-on-surface font-mono text-mono-sm">MongoDB</span>
+                  <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="inline-flex items-center px-3 py-1 rounded-full bg-canvas-white/80 border border-metal-silver/60 text-light-on-surface font-mono text-mono-sm">Node.js</span>
+                </div>
+              </div>
+              <footer class="flex items-center gap-gutter-lg pt-gutter-sm border-t border-metal-silver/40">
+                <a href="#contact" data-design-text-token="label-lg" class="font-label text-label-lg text-link-blue hover:underline inline-flex items-center gap-gutter-xs">
+                  <span>Learn more</span>
+                  <span class="material-symbols-outlined text-label-lg" aria-hidden="true">chevron_right</span>
+                </a>
+                <a href="#contact" data-design-text-token="label-lg" class="font-label text-label-lg text-link-blue hover:underline inline-flex items-center gap-gutter-xs">
+                  <span>Live demo</span>
+                  <span class="material-symbols-outlined text-label-lg" aria-hidden="true">north_east</span>
+                </a>
+              </footer>
+            </article>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Skills (#FFFFFF) -->
+      <section id="skills" class="relative overflow-hidden bg-canvas-white py-section-y-lg">
+        <div aria-hidden="true" class="pointer-events-none absolute top-12 right-1/4 w-96 h-96 rounded-full bg-glow-starlight/60 blur-3xl"></div>
+        <div aria-hidden="true" class="pointer-events-none absolute bottom-12 left-1/4 w-80 h-80 rounded-full bg-glow-sky/25 blur-3xl"></div>
+
+        <div class="relative z-10 max-w-6xl mx-auto px-page-margin flex flex-col gap-gutter-xl">
+          <div class="flex flex-col items-center text-center gap-gutter-md">
+            <span class="font-label text-label-sm uppercase text-light-on-surface-variant">Core Stack</span>
+            <h2 class="font-display text-display-md text-light-on-surface text-balance">Built for the modern web.</h2>
+            <p class="font-body text-body-lg text-metal-midnight max-w-xl text-pretty">
+              Eight core technologies I use daily to ship full-stack products from database to browser.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-4 gap-gutter-lg items-stretch">
+            <div data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full p-gutter-lg rounded-lg bg-canvas-gray/70 hover:bg-canvas-white/90 backdrop-blur-xl border border-metal-silver/50 shadow-sm flex flex-col items-center text-center justify-center gap-gutter-sm transition-all duration-card-hover ease-card-hover hover:-translate-y-1">
+              <span class="w-12 h-12 rounded-md bg-canvas-white border border-metal-silver/50 flex items-center justify-center text-apple-blue">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">deployed_code</span>
+              </span>
+              <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">React</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">UI Architecture</span>
+            </div>
+
+            <div data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full p-gutter-lg rounded-lg bg-canvas-gray/70 hover:bg-canvas-white/90 backdrop-blur-xl border border-metal-silver/50 shadow-sm flex flex-col items-center text-center justify-center gap-gutter-sm transition-all duration-card-hover ease-card-hover hover:-translate-y-1">
+              <span class="w-12 h-12 rounded-md bg-canvas-white border border-metal-silver/50 flex items-center justify-center text-dark-elevated">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">bolt</span>
+              </span>
+              <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Next.js</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">SSR &amp; App Router</span>
+            </div>
+
+            <div data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full p-gutter-lg rounded-lg bg-canvas-gray/70 hover:bg-canvas-white/90 backdrop-blur-xl border border-metal-silver/50 shadow-sm flex flex-col items-center text-center justify-center gap-gutter-sm transition-all duration-card-hover ease-card-hover hover:-translate-y-1">
+              <span class="w-12 h-12 rounded-md bg-canvas-white border border-metal-silver/50 flex items-center justify-center text-metal-midnight">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">dns</span>
+              </span>
+              <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Node.js</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Async Runtime</span>
+            </div>
+
+            <div data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full p-gutter-lg rounded-lg bg-canvas-gray/70 hover:bg-canvas-white/90 backdrop-blur-xl border border-metal-silver/50 shadow-sm flex flex-col items-center text-center justify-center gap-gutter-sm transition-all duration-card-hover ease-card-hover hover:-translate-y-1">
+              <span class="w-12 h-12 rounded-md bg-canvas-white border border-metal-silver/50 flex items-center justify-center text-light-secondary">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">api</span>
+              </span>
+              <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Express</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">REST &amp; Middleware</span>
+            </div>
+
+            <div data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full p-gutter-lg rounded-lg bg-canvas-gray/70 hover:bg-canvas-white/90 backdrop-blur-xl border border-metal-silver/50 shadow-sm flex flex-col items-center text-center justify-center gap-gutter-sm transition-all duration-card-hover ease-card-hover hover:-translate-y-1">
+              <span class="w-12 h-12 rounded-md bg-canvas-white border border-metal-silver/50 flex items-center justify-center text-metal-midnight">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">database</span>
+              </span>
+              <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">MongoDB</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Schema &amp; Aggregation</span>
+            </div>
+
+            <div data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full p-gutter-lg rounded-lg bg-canvas-gray/70 hover:bg-canvas-white/90 backdrop-blur-xl border border-metal-silver/50 shadow-sm flex flex-col items-center text-center justify-center gap-gutter-sm transition-all duration-card-hover ease-card-hover hover:-translate-y-1">
+              <span class="w-12 h-12 rounded-md bg-canvas-white border border-metal-silver/50 flex items-center justify-center text-apple-blue">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">palette</span>
+              </span>
+              <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Tailwind</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Design Systems</span>
+            </div>
+
+            <div data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full p-gutter-lg rounded-lg bg-canvas-gray/70 hover:bg-canvas-white/90 backdrop-blur-xl border border-metal-silver/50 shadow-sm flex flex-col items-center text-center justify-center gap-gutter-sm transition-all duration-card-hover ease-card-hover hover:-translate-y-1">
+              <span class="w-12 h-12 rounded-md bg-canvas-white border border-metal-silver/50 flex items-center justify-center text-light-secondary">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">view_in_ar</span>
+              </span>
+              <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Three.js</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">WebGL Scenes</span>
+            </div>
+
+            <div data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full p-gutter-lg rounded-lg bg-canvas-gray/70 hover:bg-canvas-white/90 backdrop-blur-xl border border-metal-silver/50 shadow-sm flex flex-col items-center text-center justify-center gap-gutter-sm transition-all duration-card-hover ease-card-hover hover:-translate-y-1">
+              <span class="w-12 h-12 rounded-md bg-canvas-white border border-metal-silver/50 flex items-center justify-center text-dark-elevated">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">animation</span>
+              </span>
+              <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">GSAP</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Scroll &amp; Motion</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Why Work With Me (6-card Bento Grid on #F5F5F7) -->
+      <section id="about" class="relative overflow-hidden bg-canvas-gray py-section-y-lg">
+        <div aria-hidden="true" class="pointer-events-none absolute top-16 left-1/3 w-96 h-96 rounded-full bg-glow-indigo/15 blur-3xl"></div>
+        <div aria-hidden="true" class="pointer-events-none absolute bottom-12 right-1/4 w-96 h-96 rounded-full bg-glow-citrus/25 blur-3xl"></div>
+
+        <div class="relative z-10 max-w-6xl mx-auto px-page-margin flex flex-col gap-gutter-xl">
+          <div class="flex flex-col items-center text-center gap-gutter-md">
+            <span class="font-label text-label-sm uppercase text-metal-midnight">Engineering Craft</span>
+            <h2 class="font-display text-display-md text-light-on-surface text-balance">Why work with me.</h2>
+          </div>
+
+          <div class="grid grid-cols-12 gap-gutter-lg items-stretch">
+            <!-- Card 1: Clean Code (span 7) -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="col-span-7 h-full p-gutter-xl rounded-xl bg-canvas-white/65 hover:bg-canvas-white/85 backdrop-blur-2xl border border-canvas-white shadow-lg flex flex-col justify-between gap-gutter-md transition-all duration-card-hover ease-card-hover hover:-translate-y-1">
+              <div class="flex items-center gap-gutter-md">
+                <span class="w-11 h-11 rounded-full bg-apple-blue/10 text-apple-blue flex items-center justify-center">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">code_blocks</span>
+                </span>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Clean Code</h3>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant max-w-prose">
+                Predictable folder structures, typed API contracts, and modular React hooks that any teammate can read and extend on day one.
+              </p>
+            </article>
+
+            <!-- Card 2: Responsive Design (span 5) -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="col-span-5 h-full p-gutter-xl rounded-xl bg-canvas-white/65 hover:bg-canvas-white/85 backdrop-blur-2xl border border-canvas-white shadow-lg flex flex-col justify-between gap-gutter-md transition-all duration-card-hover ease-card-hover hover:-translate-y-1">
+              <div class="flex items-center gap-gutter-md">
+                <span class="w-11 h-11 rounded-full bg-glow-blush/50 text-light-on-surface flex items-center justify-center">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">devices</span>
+                </span>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Responsive Design</h3>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                Fluid CSS Grid layouts and touch-ready controls crafted with equal care for 390px mobile and 1440px desktop.
+              </p>
+            </article>
+
+            <!-- Card 3: Fast Performance (span 4) -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="col-span-4 h-full p-gutter-xl rounded-xl bg-canvas-white/65 hover:bg-canvas-white/85 backdrop-blur-2xl border border-canvas-white shadow-lg flex flex-col justify-between gap-gutter-md transition-all duration-card-hover ease-card-hover hover:-translate-y-1">
+              <div class="flex items-center gap-gutter-md">
+                <span class="w-11 h-11 rounded-full bg-glow-citrus/50 text-light-on-surface flex items-center justify-center">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">speed</span>
+                </span>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Fast Performance</h3>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                Code-splitting, indexed MongoDB queries, and lean bundle budgets for sub-second First Contentful Paint.
+              </p>
+            </article>
+
+            <!-- Card 4: API Design (span 4) -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="col-span-4 h-full p-gutter-xl rounded-xl bg-canvas-white/65 hover:bg-canvas-white/85 backdrop-blur-2xl border border-canvas-white shadow-lg flex flex-col justify-between gap-gutter-md transition-all duration-card-hover ease-card-hover hover:-translate-y-1">
+              <div class="flex items-center gap-gutter-md">
+                <span class="w-11 h-11 rounded-full bg-glow-indigo/15 text-light-secondary flex items-center justify-center">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">hub</span>
+                </span>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">API Design</h3>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                RESTful Node &amp; Express endpoints with schema validation, JWT auth, and clear error semantics.
+              </p>
+            </article>
+
+            <!-- Card 5: Teamwork (span 4) -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="col-span-4 h-full p-gutter-xl rounded-xl bg-canvas-white/65 hover:bg-canvas-white/85 backdrop-blur-2xl border border-canvas-white shadow-lg flex flex-col justify-between gap-gutter-md transition-all duration-card-hover ease-card-hover hover:-translate-y-1">
+              <div class="flex items-center gap-gutter-md">
+                <span class="w-11 h-11 rounded-full bg-glow-sky/40 text-light-on-surface flex items-center justify-center">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">groups</span>
+                </span>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Teamwork</h3>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                Async-friendly PR reviews, clear commit history, and close pairing with designers and product leads.
+              </p>
+            </article>
+
+            <!-- Card 6: Internship Experience (span 12) -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="col-span-12 h-full p-gutter-xl rounded-xl bg-canvas-white/65 hover:bg-canvas-white/85 backdrop-blur-2xl border border-canvas-white shadow-lg flex items-center justify-between gap-gutter-xl transition-all duration-card-hover ease-card-hover hover:-translate-y-1">
+              <div class="flex items-center gap-gutter-lg">
+                <span class="w-12 h-12 rounded-full bg-dark-elevated text-canvas-white flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">work_history</span>
+                </span>
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Internship Experience</h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant max-w-3xl">
+                    Shipped production features in agile sprints—reducing API response times by 38% and building reusable React component libraries used across 3 client apps.
+                  </p>
+                </div>
+              </div>
+              <a href="#experience" class="shrink-0 font-label text-label-lg text-link-blue hover:underline inline-flex items-center gap-gutter-xs">
+                <span>View timeline</span>
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">chevron_right</span>
+              </a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Experience Timeline (#FFFFFF) -->
+      <section id="experience" class="relative overflow-hidden bg-canvas-white py-section-y-lg">
+        <div aria-hidden="true" class="pointer-events-none absolute top-20 right-1/3 w-96 h-96 rounded-full bg-glow-sky/20 blur-3xl"></div>
+
+        <div class="relative z-10 max-w-4xl mx-auto px-page-margin flex flex-col gap-gutter-xl">
+          <div class="flex flex-col items-center text-center gap-gutter-md">
+            <span class="font-label text-label-sm uppercase text-light-on-surface-variant">Journey</span>
+            <h2 class="font-display text-display-md text-light-on-surface text-balance">Experience.</h2>
+          </div>
+
+          <div class="relative pl-gutter-xl border-l border-metal-silver flex flex-col gap-gutter-lg">
+            <!-- Timeline Item 1 -->
+            <article class="relative p-gutter-xl rounded-xl bg-canvas-gray/70 hover:bg-canvas-white/90 backdrop-blur-xl border border-metal-silver/50 shadow-sm flex flex-col gap-gutter-xs transition-all duration-card-hover ease-card-hover hover:-translate-y-0.5">
+              <span class="absolute -left-10 top-8 w-4 h-4 rounded-full bg-apple-blue border-4 border-canvas-white" aria-hidden="true"></span>
+              <div class="flex items-center justify-between gap-gutter-md">
+                <h3 class="font-title text-title-lg text-light-on-surface">Full-Stack MERN Developer Intern</h3>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">May 2025 – Nov 2025</span>
+              </div>
+              <p class="font-label text-label-lg text-link-blue">NexaStack Labs · Remote</p>
+              <p class="font-body text-body-md text-light-on-surface-variant">
+                Built multi-tenant analytics dashboards in Next.js and Express, optimized MongoDB aggregation pipelines, and cut p95 endpoint latency by 38%.
+              </p>
+            </article>
+
+            <!-- Timeline Item 2 -->
+            <article class="relative p-gutter-xl rounded-xl bg-canvas-gray/70 hover:bg-canvas-white/90 backdrop-blur-xl border border-metal-silver/50 shadow-sm flex flex-col gap-gutter-xs transition-all duration-card-hover ease-card-hover hover:-translate-y-0.5">
+              <span class="absolute -left-10 top-8 w-4 h-4 rounded-full bg-metal-midnight border-4 border-canvas-white" aria-hidden="true"></span>
+              <div class="flex items-center justify-between gap-gutter-md">
+                <h3 class="font-title text-title-lg text-light-on-surface">Frontend Engineering Intern</h3>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">Dec 2024 – Apr 2025</span>
+              </div>
+              <p class="font-label text-label-lg text-link-blue">StudioKite Digital · Bengaluru</p>
+              <p class="font-body text-body-md text-light-on-surface-variant">
+                Delivered interactive product showcases using React, Tailwind CSS, and GSAP scroll choreography while maintaining 98+ Lighthouse accessibility scores.
+              </p>
+            </article>
+
+            <!-- Timeline Item 3 -->
+            <article class="relative p-gutter-xl rounded-xl bg-canvas-gray/70 hover:bg-canvas-white/90 backdrop-blur-xl border border-metal-silver/50 shadow-sm flex flex-col gap-gutter-xs transition-all duration-card-hover ease-card-hover hover:-translate-y-0.5">
+              <span class="absolute -left-10 top-8 w-4 h-4 rounded-full bg-metal-silver border-4 border-canvas-white" aria-hidden="true"></span>
+              <div class="flex items-center justify-between gap-gutter-md">
+                <h3 class="font-title text-title-lg text-light-on-surface">Freelance Full-Stack Developer</h3>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">2023 – 2024</span>
+              </div>
+              <p class="font-label text-label-lg text-link-blue">Independent · India</p>
+              <p class="font-body text-body-md text-light-on-surface-variant">
+                Designed and deployed 6 custom MERN web applications for early-stage founders, integrating Stripe billing, OAuth, and automated CI/CD.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. Contact (#F5F5F7) -->
+      <section id="contact" class="relative overflow-hidden bg-canvas-gray py-section-y-lg">
+        <div aria-hidden="true" class="pointer-events-none absolute -bottom-16 left-1/4 w-96 h-96 rounded-full bg-glow-sky/35 blur-3xl"></div>
+        <div aria-hidden="true" class="pointer-events-none absolute top-12 right-1/4 w-80 h-80 rounded-full bg-glow-blush/35 blur-3xl"></div>
+
+        <div class="relative z-10 max-w-5xl mx-auto px-page-margin grid grid-cols-12 gap-gutter-xl items-start">
+          <!-- Left: Contact info & Social icons -->
+          <div class="col-span-5 flex flex-col gap-gutter-lg pt-gutter-sm">
+            <span class="font-label text-label-sm uppercase text-light-on-surface-variant">Get in Touch</span>
+            <h2 class="font-display text-display-md text-light-on-surface text-balance">Let&#39;s build something remarkable.</h2>
+            <p class="font-body text-body-lg text-metal-midnight text-pretty">
+              Available for full-stack MERN roles, product internships, and select freelance builds.
+            </p>
+
+            <div class="flex items-center gap-gutter-md pt-gutter-sm">
+              <a href="#contact" aria-label="GitHub" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="w-11 h-11 rounded-full bg-canvas-white/75 hover:bg-canvas-white backdrop-blur-xl border border-canvas-white text-light-on-surface shadow-sm flex items-center justify-center transition-all duration-pill-tap hover:-translate-y-0.5">
+                <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"></path></svg>
+              </a>
+              <a href="#contact" aria-label="LinkedIn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="w-11 h-11 rounded-full bg-canvas-white/75 hover:bg-canvas-white backdrop-blur-xl border border-canvas-white text-light-on-surface shadow-sm flex items-center justify-center transition-all duration-pill-tap hover:-translate-y-0.5">
+                <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"></path></svg>
+              </a>
+              <a href="mailto:hello@baradaryan.dev" aria-label="Email Barad Aryan" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="w-11 h-11 rounded-full bg-canvas-white/75 hover:bg-canvas-white backdrop-blur-xl border border-canvas-white text-light-on-surface shadow-sm flex items-center justify-center transition-all duration-pill-tap hover:-translate-y-0.5">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">mail</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right: Glass Contact Form -->
+          <form onsubmit="event.preventDefault();" class="col-span-7 p-gutter-xl rounded-xl bg-canvas-white/70 backdrop-blur-2xl border border-canvas-white shadow-lg flex flex-col gap-gutter-md">
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Your name</span>
+              <input type="text" placeholder="Alex Rivera" class="w-full px-gutter-md py-3 rounded-md bg-canvas-white/80 border border-metal-silver text-light-on-surface placeholder-light-on-surface-variant font-body text-body-md focus:border-apple-blue focus:ring-2 focus:ring-apple-blue/25 focus:outline-none">
+            </label>
+
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Email address</span>
+              <div class="relative flex items-center">
+                <span aria-hidden="true" class="material-symbols-outlined absolute left-3.5 text-light-on-surface-variant text-title-lg pointer-events-none">mail</span>
+                <input type="email" placeholder="alex@company.com" inputmode="email" class="w-full pl-11 pr-gutter-md py-3 rounded-md bg-canvas-white/80 border border-metal-silver text-light-on-surface placeholder-light-on-surface-variant font-body text-body-md focus:border-apple-blue focus:ring-2 focus:ring-apple-blue/25 focus:outline-none">
+              </div>
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Project details</span>
+              <textarea rows="4" placeholder="Tell me about your product, timeline, or role..." class="w-full px-gutter-md py-3 rounded-md bg-canvas-white/80 border border-metal-silver text-light-on-surface placeholder-light-on-surface-variant font-body text-body-md focus:border-apple-blue focus:ring-2 focus:ring-apple-blue/25 focus:outline-none resize-none"></textarea>
+            </label>
+
+            <button type="submit" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="mt-gutter-xs w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded-full bg-gradient-to-r from-link-blue to-light-secondary text-canvas-white font-label text-label-lg shadow-md hover:shadow-lg transition-all duration-pill-tap ease-pill-tap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-apple-blue">
+              <span class="material-symbols-outlined text-label-lg" aria-hidden="true">send</span>
+              <span data-design-text-token="label-lg">Send Message</span>
+            </button>
+          </form>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 8. Footer (#F5F5F7) -->
+    <footer class="bg-canvas-gray border-t border-metal-silver/70 py-gutter-xl">
+      <div class="max-w-6xl mx-auto px-page-margin flex flex-col gap-gutter-lg">
+        <div class="grid grid-cols-4 gap-gutter-lg pb-gutter-lg border-b border-metal-silver/60">
+          <div class="flex flex-col gap-gutter-sm">
+            <span class="font-headline text-label-lg text-light-on-surface">Barad Aryan</span>
+            <p class="font-body text-label-sm text-light-on-surface-variant">
+              Full-stack MERN developer crafting clean, high-performance web applications.
+            </p>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface">Navigation</span>
+            <a href="#home" class="font-body text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Home</a>
+            <a href="#projects" class="font-body text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Projects</a>
+            <a href="#skills" class="font-body text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Skills</a>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface">Background</span>
+            <a href="#about" class="font-body text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Why Work With Me</a>
+            <a href="#experience" class="font-body text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Experience</a>
+            <a href="#contact" class="font-body text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Contact</a>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface">Connect</span>
+            <a href="#contact" class="font-body text-label-sm text-light-on-surface-variant hover:text-light-on-surface">GitHub</a>
+            <a href="#contact" class="font-body text-label-sm text-light-on-surface-variant hover:text-light-on-surface">LinkedIn</a>
+            <a href="mailto:hello@baradaryan.dev" class="font-body text-label-sm text-light-on-surface-variant hover:text-light-on-surface">hello@baradaryan.dev</a>
+          </div>
+        </div>
+        <div class="flex items-center justify-between text-label-sm text-light-on-surface-variant">
+          <span>Copyright © 2026 Barad Aryan. All rights reserved.</span>
+          <span>Built with MERN &amp; Cupertino Glass</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var pills = document.querySelectorAll('.filter-pill');
+      var cards = document.querySelectorAll('.project-card');
+      pills.forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          var filter = pill.getAttribute('data-filter');
+          pills.forEach(function (p) {
+            var active = p === pill;
+            p.setAttribute('aria-pressed', active ? 'true' : 'false');
+            if (active) {
+              p.classList.remove('bg-canvas-white/70', 'text-light-on-surface', 'border', 'border-metal-silver/70');
+              p.classList.add('bg-dark-elevated', 'text-canvas-white');
+            } else {
+              p.classList.remove('bg-dark-elevated', 'text-canvas-white');
+              p.classList.add('bg-canvas-white/70', 'text-light-on-surface', 'border', 'border-metal-silver/70');
+            }
+          });
+          cards.forEach(function (card) {
+            var cat = card.getAttribute('data-category');
+            if (filter === 'all' || cat === filter) {
+              card.classList.remove('hidden');
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
