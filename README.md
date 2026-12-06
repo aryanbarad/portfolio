@@ -57,43 +57,6 @@ A cinematic, motion-driven personal portfolio showcasing my projects, skills, an
 └── package.json
 ```
 
-> Update the folder names to match your actual repo.
-
----
-
-## 🚀 Getting Started
-
-### Prerequisites
-
-- [Node.js](https://nodejs.org/) v18 or higher
-- npm, yarn, or pnpm
-
-### Installation
-
-```bash
-# 1. Clone the repository
-git clone https://github.com/<your-username>/<your-repo>.git
-
-# 2. Go into the project folder
-cd <your-repo>
-
-# 3. Install dependencies
-npm install
-
-# 4. Start the development server
-npm run dev
-```
-
-Open [http://localhost:3000](http://localhost:3000) in your browser.
-
-### Build for production
-
-```bash
-npm run build
-npm start
-```
-
----
 
 ## 🧑‍💻 About Me
 
