@@ -1,75 +1,115 @@
-# React + TypeScript + Vite
+<div align="center">
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+# Barad Aryan — Portfolio
 
-Currently, two official plugins are available:
+**Full-Stack MERN Developer**
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+A cinematic, motion-driven personal portfolio showcasing my projects, skills, and experience.
 
-## React Compiler
+[🌐 Live Demo](https://aryan-studio.ai.studio) · [🐛 Report Bug](../../issues) · [✨ Request Feature](../../issues)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+![Next.js](https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)
+![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![Three.js](https://img.shields.io/badge/Three.js-000000?style=for-the-badge&logo=threedotjs&logoColor=white)
+![GSAP](https://img.shields.io/badge/GSAP-88CE02?style=for-the-badge&logo=greensock&logoColor=white)
 
-## Expanding the ESLint configuration
+</div>
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+---
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## 📸 Preview
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+> Add a screenshot or GIF here: `![Portfolio Preview](./public/preview.png)`
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+---
 
+## ✨ Features
+
+- 🎬 **Cinematic hero section** with a talking-head intro video
+- 🧊 **3D Projects showcase** built with Three.js
+- 🧬 **Interactive Contact page** featuring a DNA helix 3D scene
+- 🎞️ **Smooth, scroll-driven animations** powered by GSAP
+- 🎨 **Warm orange and monitor-blue palette** with a polished, premium feel
+- 📱 **Fully responsive** across mobile, tablet, and desktop
+- ⚡ **Fast and SEO-friendly**, with Open Graph and Twitter card metadata
+
+---
+
+## 🛠️ Tech Stack
+
+| Category   | Technologies                          |
+| ---------- | ------------------------------------- |
+| Framework  | Next.js, React                        |
+| Styling    | CSS Modules                           |
+| Animation  | GSAP                                  |
+| 3D Graphics| Three.js                              |
+| Deployment | Google AI Studio / Vercel *(update)*  |
+
+---
+
+## 📁 Project Structure
+
+```bash
+├── app/                # Pages and routes (Home, Projects, Contact)
+├── components/         # Reusable UI components
+├── public/             # Static assets (images, video, fonts)
+├── styles/             # CSS Modules
+└── package.json
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+> Update the folder names to match your actual repo.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+---
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## 🚀 Getting Started
 
+### Prerequisites
+
+- [Node.js](https://nodejs.org/) v18 or higher
+- npm, yarn, or pnpm
+
+### Installation
+
+```bash
+# 1. Clone the repository
+git clone https://github.com/<your-username>/<your-repo>.git
+
+# 2. Go into the project folder
+cd <your-repo>
+
+# 3. Install dependencies
+npm install
+
+# 4. Start the development server
+npm run dev
 ```
+
+Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+### Build for production
+
+```bash
+npm run build
+npm start
+```
+
+---
+
+## 🧑‍💻 About Me
+
+I'm **Barad Aryan**, a Full-Stack MERN developer who builds web applications with **React, Next.js, Node.js, Express, and MongoDB**. I enjoy turning ideas into fast, polished, user-friendly products.
+
+---
+
+## 📬 Contact
+
+- 🌐 Portfolio: [aryan-studio.ai.studio](https://aryan-studio.ai.studio)
+- 💼 LinkedIn: [your-linkedin](https://linkedin.com/in/your-handle)
+- 🐙 GitHub: [@your-username](https://github.com/your-username)
+- 📧 Email: your-email@example.com
+
+---
+
+## 📄 License
+
+Distributed under the MIT License. See [`LICENSE`](./LICENSE) for more information.
