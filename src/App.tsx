@@ -38,13 +38,13 @@ export default function App() {
   };
 
   useEffect(() => {
-    const sectionIds = ['home', 'projects', 'skills', 'about', 'experience', 'contact'];
+    const sectionIds = ['home', 'projects', 'skills', 'about', 'education', 'experience', 'contact'];
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
           if (entry.isIntersecting) {
             const id = entry.target.id;
-            setActiveSection(id === 'experience' ? 'about' : id);
+            setActiveSection(id === 'experience' || id === 'education' ? 'about' : id);
           }
         }
       },

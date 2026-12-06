@@ -1,5 +1,6 @@
 import { useState, type FormEvent, type RefObject } from 'react';
-import { Check, Copy, Mail, Send } from 'lucide-react';
+import { Check, Copy, Mail, Phone, Send } from 'lucide-react';
+import { PROFILE } from '../data/portfolioData';
 
 interface ContactAndFooterProps {
   nameInputRef: RefObject<HTMLInputElement | null>;
@@ -24,11 +25,11 @@ export function ContactAndFooter({ nameInputRef, onNavigate }: ContactAndFooterP
 
   const handleCopyEmail = async () => {
     try {
-      await navigator.clipboard.writeText('hello@baradaryan.dev');
+      await navigator.clipboard.writeText(PROFILE.email);
       setCopiedEmail(true);
       setTimeout(() => setCopiedEmail(false), 2400);
     } catch {
-      window.location.href = 'mailto:hello@baradaryan.dev';
+      window.location.href = `mailto:${PROFILE.email}`;
     }
   };
 
@@ -91,12 +92,23 @@ export function ContactAndFooter({ nameInputRef, onNavigate }: ContactAndFooterP
               Let&apos;s build something remarkable.
             </h2>
             <p className="font-body text-base sm:text-lg text-[#2E3642] text-pretty">
-              Available for full-stack MERN roles, product internships, and select freelance builds.
+              Available for full-stack MERN roles, software engineering internships, and freelance
+              web builds.
             </p>
 
-            <div className="flex flex-wrap items-center gap-3 pt-2">
+            <div className="flex flex-col gap-2 text-sm text-[#2E3642] font-mono">
               <a
-                href="https://github.com"
+                href={`tel:${PROFILE.phone.replace(/\s+/g, '')}`}
+                className="inline-flex items-center gap-2 hover:text-[#0066CC] transition-colors"
+              >
+                <Phone className="w-4 h-4 text-[#6E6E73]" aria-hidden="true" />
+                <span className="tabular-nums">{PROFILE.phone}</span>
+              </a>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3 pt-1">
+              <a
+                href={PROFILE.githubUrl}
                 target="_blank"
                 rel="noreferrer"
                 aria-label="GitHub profile"
@@ -108,7 +120,7 @@ export function ContactAndFooter({ nameInputRef, onNavigate }: ContactAndFooterP
               </a>
 
               <a
-                href="https://linkedin.com"
+                href={PROFILE.linkedinUrl}
                 target="_blank"
                 rel="noreferrer"
                 aria-label="LinkedIn profile"
@@ -120,8 +132,8 @@ export function ContactAndFooter({ nameInputRef, onNavigate }: ContactAndFooterP
               </a>
 
               <a
-                href="mailto:hello@baradaryan.dev"
-                aria-label="Email Barad Aryan"
+                href={`mailto:${PROFILE.email}`}
+                aria-label={`Email ${PROFILE.name}`}
                 className="w-11 h-11 rounded-full bg-white/75 hover:bg-white backdrop-blur-xl border border-white text-[#1D1D1F] shadow-sm flex items-center justify-center transition-all duration-150 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3]"
               >
                 <Mail className="w-5 h-5" aria-hidden="true" />
@@ -135,12 +147,12 @@ export function ContactAndFooter({ nameInputRef, onNavigate }: ContactAndFooterP
                 {copiedEmail ? (
                   <>
                     <Check className="w-3.5 h-3.5 text-[#0071E3]" aria-hidden="true" />
-                    <span>Copied hello@baradaryan.dev</span>
+                    <span>Copied {PROFILE.email}</span>
                   </>
                 ) : (
                   <>
                     <Copy className="w-3.5 h-3.5 text-[#6E6E73]" aria-hidden="true" />
-                    <span>hello@baradaryan.dev</span>
+                    <span>{PROFILE.email}</span>
                   </>
                 )}
               </button>
@@ -251,10 +263,11 @@ export function ContactAndFooter({ nameInputRef, onNavigate }: ContactAndFooterP
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 pb-6 border-b border-[#D2D2D7]/60">
             <div className="col-span-2 md:col-span-1 flex flex-col gap-2">
               <span className="font-headline text-sm font-semibold text-[#1D1D1F]">
-                Barad Aryan
+                {PROFILE.name}
               </span>
               <p className="font-body text-xs leading-5 text-[#6E6E73]">
-                Full-stack MERN developer crafting clean, high-performance web applications.
+                Full-stack MERN developer &amp; B.E. Computer Engineering student at OM Engineering
+                College (GTU), Junagadh.
               </p>
             </div>
 
@@ -295,14 +308,14 @@ export function ContactAndFooter({ nameInputRef, onNavigate }: ContactAndFooterP
             <div className="flex flex-col gap-1.5">
               <span className="font-label text-xs font-semibold text-[#1D1D1F]">Background</span>
               <a
-                href="#about"
+                href="#education"
                 onClick={(e) => {
                   e.preventDefault();
-                  onNavigate('about');
+                  onNavigate('education');
                 }}
                 className="font-body text-xs text-[#6E6E73] hover:text-[#1D1D1F]"
               >
-                Why Work With Me
+                Education
               </a>
               <a
                 href="#experience"
@@ -329,32 +342,32 @@ export function ContactAndFooter({ nameInputRef, onNavigate }: ContactAndFooterP
             <div className="flex flex-col gap-1.5">
               <span className="font-label text-xs font-semibold text-[#1D1D1F]">Connect</span>
               <a
-                href="https://github.com"
+                href={PROFILE.githubUrl}
                 target="_blank"
                 rel="noreferrer"
                 className="font-body text-xs text-[#6E6E73] hover:text-[#1D1D1F]"
               >
-                GitHub
+                {PROFILE.githubLabel}
               </a>
               <a
-                href="https://linkedin.com"
+                href={PROFILE.linkedinUrl}
                 target="_blank"
                 rel="noreferrer"
                 className="font-body text-xs text-[#6E6E73] hover:text-[#1D1D1F]"
               >
-                LinkedIn
+                {PROFILE.linkedinLabel}
               </a>
               <a
-                href="mailto:hello@baradaryan.dev"
+                href={`mailto:${PROFILE.email}`}
                 className="font-body text-xs text-[#6E6E73] hover:text-[#1D1D1F]"
               >
-                hello@baradaryan.dev
+                {PROFILE.email}
               </a>
             </div>
           </div>
 
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[#6E6E73]">
-            <span>Copyright © 2026 Barad Aryan. All rights reserved.</span>
+            <span>Copyright © 2026 {PROFILE.name}. All rights reserved.</span>
             <span>Built with MERN &amp; Cupertino Glass</span>
           </div>
         </div>

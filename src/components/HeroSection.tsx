@@ -38,8 +38,8 @@ export function HeroSection({
         </h1>
 
         <p className="font-body text-base sm:text-lg leading-7 text-[#A1A1A6] text-pretty max-w-2xl">
-          Architecting fast, accessible React &amp; Next.js interfaces backed by resilient Node.js,
-          Express, and MongoDB services.
+          Architecting fast, accessible React.js &amp; Redux Toolkit interfaces backed by resilient
+          Node.js, Express.js, and MongoDB REST APIs.
         </p>
 
         <div className="flex flex-wrap items-center justify-center gap-6 pt-1">
@@ -78,13 +78,13 @@ export function HeroSection({
               <button
                 type="button"
                 onClick={onOpenFeaturedPreview}
-                aria-label="Inspect CloudPulse interactive telemetry preview"
+                aria-label="Inspect Video Streaming Platform interactive preview"
                 className="relative block w-full aspect-[16/10] rounded-[14px] overflow-hidden bg-[#050507] group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3]"
               >
                 <SmartImage
                   src={HERO_PREVIEW.imageUrl}
                   alt={HERO_PREVIEW.imageAlt}
-                  title="CloudPulse Telemetry"
+                  title="Video Streaming Platform"
                   accentColor="#5E5CE6"
                   hideFallbackLabel
                   className="absolute inset-0 w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"

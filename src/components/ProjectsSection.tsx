@@ -5,7 +5,7 @@ import {
   type ProjectCategory,
   type ProjectItem,
 } from '../data/portfolioData';
-import { SmartImage } from './SmartImage';
+import { ProjectPreviewCanvas } from './ProjectPreviewCanvas';
 
 interface ProjectsSectionProps {
   activeFilter: ProjectCategory;
@@ -55,8 +55,8 @@ export function ProjectsSection({
             Explore my work.
           </h2>
           <p className="font-body text-base sm:text-lg text-[#6E6E73] max-w-2xl text-pretty">
-            Production web applications engineered end-to-end—from MongoDB schemas and REST/GraphQL
-            APIs to fluid React interfaces.
+            Full-stack MERN applications built from MongoDB schemas and JWT-protected REST APIs to
+            responsive React.js and Socket.io experiences.
           </p>
         </div>
 
@@ -93,12 +93,20 @@ export function ProjectsSection({
         </div>
 
         {/* Project Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+        <div
+          className={`grid grid-cols-1 gap-6 items-stretch ${
+            filteredProjects.length === 1
+              ? 'max-w-2xl mx-auto w-full'
+              : filteredProjects.length === 3
+              ? 'md:grid-cols-2 lg:grid-cols-3'
+              : 'md:grid-cols-2'
+          }`}
+        >
           {filteredProjects.map((project) => {
             const matchesHighlightedSkill =
               highlightedSkill !== null &&
               project.stack.some((tech) =>
-                tech.toLowerCase().includes(highlightedSkill.toLowerCase())
+                tech.toLowerCase().includes(highlightedSkill.toLowerCase().split(' ')[0])
               );
 
             return (
@@ -114,19 +122,17 @@ export function ProjectsSection({
                   <button
                     type="button"
                     onClick={() => onSelectCaseStudy(project)}
-                    className="overflow-hidden rounded-2xl bg-[#F5F5F7] aspect-video w-full block group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3]"
+                    className="overflow-hidden rounded-2xl bg-[#1C1C1E] aspect-video w-full block group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3] text-left"
                     aria-label={`Open ${project.title} case study`}
                   >
-                    <SmartImage
-                      src={project.imageUrl}
-                      alt={project.imageAlt}
-                      title={project.title}
-                      accentColor={project.accentColor}
-                      className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                    <ProjectPreviewCanvas
+                      project={project}
+                      className="transition-transform duration-300 group-hover:scale-[1.02]"
                     />
                   </button>
 
                   <div className="flex flex-col gap-1.5">
+                    <div className="font-mono text-xs text-[#6E6E73]">{project.categoryLabel}</div>
                     <h3 className="font-title text-xl font-semibold tracking-tight text-[#1D1D1F]">
                       {project.title}
                     </h3>
@@ -136,7 +142,7 @@ export function ProjectsSection({
                   </div>
 
                   {/* Clean unboxed typographic metadata stack */}
-                  <div className="flex flex-wrap items-center gap-2 font-mono text-xs font-medium text-[#6E6E73]">
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-xs font-medium text-[#6E6E73]">
                     {project.stack.map((item, idx) => (
                       <span key={item} className="inline-flex items-center gap-2">
                         {idx > 0 && <span aria-hidden="true">·</span>}
@@ -146,23 +152,34 @@ export function ProjectsSection({
                   </div>
                 </div>
 
-                <footer className="flex items-center gap-6 pt-3 border-t border-[#D2D2D7]/40">
-                  <button
-                    type="button"
-                    onClick={() => onSelectCaseStudy(project)}
-                    className="font-label text-sm font-medium text-[#0066CC] hover:underline inline-flex items-center gap-1 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3] rounded"
+                <footer className="flex items-center justify-between gap-4 pt-3 border-t border-[#D2D2D7]/40">
+                  <div className="flex items-center gap-5">
+                    <button
+                      type="button"
+                      onClick={() => onSelectCaseStudy(project)}
+                      className="font-label text-sm font-medium text-[#0066CC] hover:underline inline-flex items-center gap-1 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3] rounded"
+                    >
+                      <span>Learn more</span>
+                      <ChevronRight className="w-4 h-4" aria-hidden="true" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => onSelectLiveDemo(project)}
+                      className="font-label text-sm font-medium text-[#0066CC] hover:underline inline-flex items-center gap-1 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3] rounded"
+                    >
+                      <span>Live demo</span>
+                      <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                    </button>
+                  </div>
+
+                  <a
+                    href={project.githubUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="font-mono text-xs text-[#6E6E73] hover:text-[#1D1D1F] transition-colors whitespace-nowrap shrink-0"
                   >
-                    <span>Learn more</span>
-                    <ChevronRight className="w-4 h-4" aria-hidden="true" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => onSelectLiveDemo(project)}
-                    className="font-label text-sm font-medium text-[#0066CC] hover:underline inline-flex items-center gap-1 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3] rounded"
-                  >
-                    <span>Live demo</span>
-                    <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-                  </button>
+                    GitHub
+                  </a>
                 </footer>
               </article>
             );

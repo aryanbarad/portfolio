@@ -1,4 +1,4 @@
-export type ProjectCategory = 'all' | 'frontend' | 'motion' | 'backend';
+export type ProjectCategory = 'all' | 'backend' | 'ecommerce' | 'realtime';
 
 export interface ProjectMetric {
   label: string;
@@ -6,14 +6,13 @@ export interface ProjectMetric {
 }
 
 export interface ProjectItem {
-  id: string;
+  id: 'video-streaming' | 'ecommerce' | 'realtime-chat';
   title: string;
   category: Exclude<ProjectCategory, 'all'>;
   categoryLabel: string;
   domainUrl: string;
+  githubUrl: string;
   description: string;
-  imageUrl: string;
-  imageAlt: string;
   stack: string[];
   accentColor: string;
   caseStudy: {
@@ -37,11 +36,17 @@ export interface SkillItem {
     | 'api'
     | 'database'
     | 'palette'
-    | 'view_in_ar'
-    | 'animation';
+    | 'shield'
+    | 'cloud';
   accentClass: string;
   summary: string;
-  yearsLabel: string;
+  category: string;
+}
+
+export interface SkillCategoryGroup {
+  id: string;
+  title: string;
+  items: string[];
 }
 
 export interface AdvantageCard {
@@ -64,11 +69,41 @@ export interface ExperienceItem {
   deliverables: string[];
 }
 
+export interface EducationItem {
+  id: string;
+  degree: string;
+  institution: string;
+  university: string;
+  location: string;
+  period: string;
+  focusAreas: string[];
+}
+
+export interface AchievementItem {
+  id: string;
+  title: string;
+  year: string;
+  detail: string;
+}
+
+export const PROFILE = {
+  name: 'Barad Aryan',
+  role: 'Full-Stack MERN Developer',
+  email: 'aryanbarad94@gmail.com',
+  phone: '+91 7433928608',
+  location: 'Junagadh, Gujarat · India',
+  linkedinUrl: 'https://linkedin.com/in/aryan-barad',
+  linkedinLabel: 'linkedin.com/in/aryan-barad',
+  githubUrl: 'https://github.com/aryanbarad',
+  githubLabel: 'github.com/aryanbarad',
+  resumePdfUrl: '/assets/aistudio/ARYAN_BARAD_RESUME_eba84b2e.pdf',
+};
+
 export const HERO_PREVIEW = {
-  domain: 'cloudpulse.baradaryan.dev',
+  domain: 'stream.aryanbarad.dev',
   imageUrl:
     'https://lh3.googleusercontent.com/aida/ALJJyrC45WJaO9ju3CZ4uWzy8b0q5Mn4Q8JtRDsKcRd8oUC94qwepN9QWahysugZms5TxVS0fN-OgZsTlJYasDJPboes1HCV-i-gPLi9UKYqqTs8ZggJ01bYRps4elA6v_tOa1sUtj1h7gQ7Yv-mj4TLzLRDefJifMf57mXrRvqV9vqIHp-DaxgxG-txJ8y4XI1M5PxSYm-0iVHUmOzbtYJzQ0IvgXsvOFV6yNhVPs0-7fKxJ_czrlsQmIBY2s6a',
-  imageAlt: 'CloudPulse full-stack analytics dashboard running inside a glass browser frame',
+  imageAlt: 'Barad Aryan MERN portfolio featured build preview',
 };
 
 export const FILTER_OPTIONS: {
@@ -77,137 +112,100 @@ export const FILTER_OPTIONS: {
   swatchClass: string;
 }[] = [
   { id: 'all', label: 'Silver · All', swatchClass: 'bg-[#D2D2D7]' },
-  { id: 'frontend', label: 'Blush · Frontend', swatchClass: 'bg-[#F4C6D0]' },
-  { id: 'motion', label: 'Citrus · 3D & Motion', swatchClass: 'bg-[#E8E36A]' },
-  { id: 'backend', label: 'Indigo · Backend & API', swatchClass: 'bg-[#5E5CE6]' },
+  { id: 'backend', label: 'Indigo · Video & API', swatchClass: 'bg-[#5E5CE6]' },
+  { id: 'ecommerce', label: 'Blush · E-Commerce', swatchClass: 'bg-[#F4C6D0]' },
+  { id: 'realtime', label: 'Citrus · Real-Time', swatchClass: 'bg-[#E8E36A]' },
 ];
 
 export const PROJECTS: ProjectItem[] = [
   {
-    id: 'cloudpulse',
-    title: 'CloudPulse Telemetry',
+    id: 'video-streaming',
+    title: 'Video Streaming Platform (YouTube Clone)',
     category: 'backend',
-    categoryLabel: 'Backend & API',
-    domainUrl: 'cloudpulse.baradaryan.dev',
+    categoryLabel: 'Video & REST API',
+    domainUrl: 'video-stream.aryanbarad.dev',
+    githubUrl: 'https://github.com/aryanbarad',
     description:
-      'Sub-second infrastructure metrics platform handling 15k events/min via WebSockets and MongoDB time-series collections.',
-    imageUrl:
-      'https://lh3.googleusercontent.com/aida/ALJJyrBec2sfC6IC0sPPDBdDoUkeDm0m7LT56dmuDGjzYrisp3OxpZWi6aNt3A4M9GJkdS79xhNUpezwDpSjYslO6HEQQTCH6GNNGb3wYMSQ_hljewxrlQRwXEi3grjOLzZfQW8deV1tB8q7jiK3Hhpp_JLrrf4oNTQGRn-kU45HDuw7Lnk2QE1MK9lp_-rWjM6SRjdxyuRGRWEqgxJCJMGnmi2BDlbmrPhlveIv5AJlxBuL0l7_46_3D6VcR6SI',
-    imageAlt: 'CloudPulse real-time telemetry dashboard',
-    stack: ['Next.js', 'Node.js', 'MongoDB'],
+      'Full-stack video streaming backend and media platform built with JavaScript, Node.js, Express.js, MongoDB, Cloudinary storage, and JWT refresh-token authentication.',
+    stack: ['JavaScript', 'MongoDB', 'Express.js', 'Node.js', 'Cloudinary', 'JWT'],
     accentColor: '#5E5CE6',
     caseStudy: {
-      role: 'Lead Full-Stack Architect',
-      timeline: '8 weeks · Production SaaS Build',
+      role: 'Full-Stack MERN Developer',
+      timeline: 'Personal Project · Media & Auth Architecture',
       challenge:
-        'Engineering teams needed live cluster visibility without waiting on 30-second polling intervals or overwhelming browser memory with unbatched WebSocket payloads.',
+        'Handling video and thumbnail uploads reliably while protecting private creator routes, subscriptions, and watch-history endpoints under scalable REST patterns.',
       architecture:
-        'Built an ingestion worker in Node.js that batches incoming node metrics into 250ms ring buffers, persists compressed buckets in MongoDB time-series collections, and broadcasts delta frames over Socket.io to a Next.js App Router workspace.',
+        'Structured an MVC Express.js and Node.js backend connected to MongoDB/Mongoose aggregation pipelines, offloading video and thumbnail assets to Cloudinary with JWT access and refresh-token rotation.',
       highlights: [
-        'MongoDB time-series collections with TTL compaction policies',
-        'Sliding-window anomaly threshold alerts with Slack & webhook triggers',
-        'Role-based multi-tenant workspace isolation via signed JWTs',
+        'Implemented secure authentication using JWT and refresh tokens with protected routes.',
+        'Integrated Cloudinary for media storage and optimized API performance.',
+        'Built scalable RESTful APIs using Node.js and Express.js with MongoDB database.',
       ],
       metrics: [
-        { label: 'Event Throughput', value: '15,000 / min' },
-        { label: 'Stream Latency', value: '180 ms p95' },
-        { label: 'Query Speedup', value: '4.2x faster' },
+        { label: 'Auth Flow', value: 'JWT + Refresh' },
+        { label: 'Media CDN', value: 'Cloudinary' },
+        { label: 'Architecture', value: 'MVC REST' },
       ],
     },
   },
   {
-    id: 'veloce',
-    title: 'Veloce Headless Store',
-    category: 'frontend',
-    categoryLabel: 'Frontend',
-    domainUrl: 'veloce.baradaryan.dev',
+    id: 'ecommerce',
+    title: 'E-Commerce Web Application',
+    category: 'ecommerce',
+    categoryLabel: 'E-Commerce',
+    domainUrl: 'shop.aryanbarad.dev',
+    githubUrl: 'https://github.com/aryanbarad',
     description:
-      'Minimalist commerce storefront with optimistic cart state, Stripe webhooks, and 99 Lighthouse performance score.',
-    imageUrl:
-      'https://lh3.googleusercontent.com/aida/ALJJyrAq7573-9xqB9J0bbq3o3OO0E3R24_PYdtTTbPs8g0kfHeTraSpsWpY5xa-3Z5c9zRMgqVqN1etZUrsLDms7kJaoHP75KxCAJJsie7_vnv_KH56AzBGBS7yL9pI3L5Rs0Yge_9IhwiU0njLjIzEWG_bjuA9wFj1zCt2BY47cMfXVobPFcWg5KDJO1_dzLDu4ZKo8DgavnoKGHFVK7ysMr7yfI52wG7R5RfsTf4WGqKPn7rjj_r8BYaweCzKY6R2NIw',
-    imageAlt: 'Veloce headless commerce storefront',
-    stack: ['React 19', 'Express', 'Tailwind'],
+      'Full-stack MERN commerce application supporting product browsing, Redux Toolkit cart state, secure Stripe/Razorpay payments, and an admin dashboard for products and orders.',
+    stack: ['MERN', 'Redux Toolkit', 'Stripe / Razorpay', 'Tailwind CSS'],
     accentColor: '#F4C6D0',
     caseStudy: {
-      role: 'Frontend & Checkout Engineer',
-      timeline: '6 weeks · Commerce Platform',
+      role: 'Full-Stack MERN Developer',
+      timeline: 'Personal Project · Commerce & Admin Suite',
       challenge:
-        'Traditional monolithic storefronts suffered from slow cart mutations and layout shifts during variant switching on mobile connections.',
+        'Synchronizing multi-item shopping cart updates, online payment verification, and inventory management cleanly across customer and administrator workflows.',
       architecture:
-        'Engineered a zero-jank React 19 storefront with optimistic cart state synchronized against an Express + MongoDB inventory service and idempotent Stripe webhook fulfillment.',
+        'Built a responsive React.js storefront backed by Redux Toolkit slices, Express.js order/product APIs, MongoDB schemas, and integrated Stripe/Razorpay checkout with role-based admin controls.',
       highlights: [
-        'Optimistic add-to-cart and quantity mutations with rollback on inventory lock',
-        'Idempotent Stripe checkout sessions and signed webhook verification',
-        'Keyboard-accessible drawer cart, size matrix, and instant facet filtering',
+        'Built a full-stack e-commerce platform using MERN stack supporting product browsing, cart management, and order processing.',
+        'Implemented secure payment gateway integration (Stripe/Razorpay) for online transactions.',
+        'Designed admin dashboard for product and order management.',
       ],
       metrics: [
-        { label: 'Lighthouse Score', value: '99 / 100' },
-        { label: 'First Contentful Paint', value: '0.6 s' },
-        { label: 'Checkout Conversion', value: '+28%' },
+        { label: 'State Store', value: 'Redux Toolkit' },
+        { label: 'Payments', value: 'Stripe / Razorpay' },
+        { label: 'Access Control', value: 'RBAC Admin' },
       ],
     },
   },
   {
-    id: 'orbit',
-    title: 'Orbit Spatial Canvas',
-    category: 'motion',
-    categoryLabel: '3D & Motion',
-    domainUrl: 'orbit.baradaryan.dev',
+    id: 'realtime-chat',
+    title: 'Real-Time Chat Application',
+    category: 'realtime',
+    categoryLabel: 'Real-Time',
+    domainUrl: 'chat.aryanbarad.dev',
+    githubUrl: 'https://github.com/aryanbarad',
     description:
-      'Interactive 3D product configurator and multiplayer whiteboard powered by Three.js, GSAP timelines, and Socket.io.',
-    imageUrl:
-      'https://lh3.googleusercontent.com/aida/ALJJyrBwT5zKAVkM55Jj1nZH368dx-IN5xeTzAKRgctYxIMBf_tHT3VNjxPv-ZCdjqnTJqLjAJ81SJzJpqLimHoO8itbVtIEMdTr2WsUmozTg72QOhGTgg_z2ZnjVkiN3uXlBge7NaDTvDwdeXJsCqKSCNrLGqolGhtvTcoHPoapfWwoWcfHCLXk3DKhq1REcMYivKljv5GQWvkRi6iFZuSJOPMcXfSFYY6SxeZuqfKoG0GkDl6udcQi4OhQoMb0-Mg',
-    imageAlt: 'Orbit 3D collaborative spatial canvas',
-    stack: ['Three.js', 'GSAP', 'React'],
+      'Instant messaging platform built with MERN and Socket.io featuring JWT-protected routes, real-time notifications, online user tracking, and scalable Express.js APIs.',
+    stack: ['MERN', 'Socket.io', 'JWT', 'Express.js', 'MongoDB'],
     accentColor: '#E8E36A',
     caseStudy: {
-      role: 'Creative & Spatial Engineer',
-      timeline: '5 weeks · Interactive WebGL Tool',
+      role: 'Full-Stack MERN Developer',
+      timeline: 'Personal Project · WebSockets & Presence',
       challenge:
-        'Design teams reviewing hardware prototypes remotely needed synchronized camera presets, live material swaps, and smooth 60fps transitions across devices.',
+        'Delivering low-latency direct messages, unread notifications, and accurate online presence across multiple active client sessions without polling overhead.',
       architecture:
-        'Combined a custom Three.js PBR material pipeline with GSAP camera-rail timelines and lightweight cursor/annotation presence rooms.',
+        'Paired a React.js messaging client with Socket.io bi-directional event rooms, JWT handshake verification, and MongoDB message persistence exposed through Express.js REST APIs.',
       highlights: [
-        'Physically based aluminum, anodized glass, and matte polymer shaders',
-        'Interpolated GSAP camera waypoints for guided product tours',
-        'Throttled 30Hz multiplayer spatial pins and real-time comments',
+        'Implemented JWT based authentication and protected routes.',
+        'Developed a real-time chat application using MERN stack and Socket.io for instant messaging.',
+        'Enabled real-time notifications and online user tracking.',
+        'Built scalable backend APIs with Node.js and Express.js.',
       ],
       metrics: [
-        { label: 'Frame Budget', value: '60 fps' },
-        { label: 'Asset Bundle', value: '1.4 MB gzipped' },
-        { label: 'Sync Drift', value: '< 45 ms' },
-      ],
-    },
-  },
-  {
-    id: 'monarch',
-    title: 'Monarch API Gateway',
-    category: 'backend',
-    categoryLabel: 'Backend & API',
-    domainUrl: 'monarch.baradaryan.dev',
-    description:
-      'Rate-limited developer gateway with JWT rotation, Redis caching, and automated MongoDB query latency profiling.',
-    imageUrl:
-      'https://lh3.googleusercontent.com/aida/ALJJyrDo914ic7kmyNHyuK0n0cWWP1zEMUwn1DtmBP5ivwrnxT2AEF3ipr1EyWscMHIcZOQ7Q50uC0HTRBLMTECsrTDL_FfE2hU35-zug6s4GE5bfsiVk3P2b5aTQEKN3Tzszn5ALHThf7Qrc_QeIMMCF_KMLPKs1YBsTMOa5J4_0hdUWoW6y2vTL2czF87h1-YHAPCJpn-IGQvq7px2FiUAMip8zuQr7AuSlm5Q3TztJvPnQ6ldTHXCxASYuIHS43Y',
-    imageAlt: 'Monarch API gateway and query profiler',
-    stack: ['Express', 'MongoDB', 'Node.js'],
-    accentColor: '#5E5CE6',
-    caseStudy: {
-      role: 'Backend Systems Developer',
-      timeline: '7 weeks · Developer Infrastructure',
-      challenge:
-        'Internal microservices lacked unified token-bucket rate limiting, rotating refresh tokens, and visibility into slow MongoDB aggregation stages.',
-      architecture:
-        'Designed an Express edge proxy with sliding-window Redis rate limiters, asymmetric RS256 JWT rotation, and an automated slow-query explain analyzer.',
-      highlights: [
-        'Token-bucket rate limiting per API key and IP CIDR range',
-        'Zero-downtime JWKS key rotation with reuse detection',
-        'Automated index recommendation engine for slow MongoDB pipelines',
-      ],
-      metrics: [
-        { label: 'Proxy Overhead', value: '2.1 ms' },
-        { label: 'Cache Hit Ratio', value: '94.6%' },
-        { label: 'p95 Latency Drop', value: '-41%' },
+        { label: 'Transport', value: 'Socket.io' },
+        { label: 'Route Guard', value: 'JWT Auth' },
+        { label: 'Presence', value: 'Live Tracking' },
       ],
     },
   },
@@ -216,84 +214,132 @@ export const PROJECTS: ProjectItem[] = [
 export const SKILLS: SkillItem[] = [
   {
     id: 'react',
-    name: 'React',
-    subtitle: 'UI Architecture',
+    name: 'React.js',
+    subtitle: 'Component UI & Hooks',
     iconName: 'deployed_code',
     accentClass: 'text-[#0071E3]',
-    summary: 'Concurrent rendering, custom hooks, optimistic state, and accessible component primitives.',
-    yearsLabel: '3+ yrs',
+    summary:
+      'Building modular, responsive single-page applications with React.js, Context API, and reusable UI architecture.',
+    category: 'Frontend Development',
   },
   {
-    id: 'nextjs',
-    name: 'Next.js',
-    subtitle: 'SSR & App Router',
+    id: 'redux',
+    name: 'Redux Toolkit',
+    subtitle: 'State Management',
     iconName: 'bolt',
-    accentClass: 'text-[#1D1D1F]',
-    summary: 'Server Components, streaming Suspense boundaries, route handlers, and edge caching.',
-    yearsLabel: '2.5+ yrs',
+    accentClass: 'text-[#5E5CE6]',
+    summary:
+      'Managing predictable global application state, shopping carts, and async API thunks with Redux Toolkit and Context API.',
+    category: 'Frontend Development',
   },
   {
     id: 'nodejs',
     name: 'Node.js',
-    subtitle: 'Async Runtime',
+    subtitle: 'Backend Runtime',
     iconName: 'dns',
     accentClass: 'text-[#2E3642]',
-    summary: 'Event-driven workers, streams, WebSocket servers, and graceful process lifecycle handling.',
-    yearsLabel: '3+ yrs',
+    summary:
+      'Engineering scalable server-side logic, real-time Socket.io rooms, and asynchronous I/O workflows in Node.js.',
+    category: 'Backend Development',
   },
   {
     id: 'express',
-    name: 'Express',
-    subtitle: 'REST & Middleware',
+    name: 'Express.js',
+    subtitle: 'REST APIs & MVC',
     iconName: 'api',
     accentClass: 'text-[#5E5CE6]',
-    summary: 'Typed middleware pipelines, Zod request validation, rate limiting, and webhook receivers.',
-    yearsLabel: '3+ yrs',
+    summary:
+      'Designing clean RESTful APIs using MVC architecture, middleware guards, and Swagger API documentation.',
+    category: 'Backend Development',
   },
   {
     id: 'mongodb',
     name: 'MongoDB',
-    subtitle: 'Schema & Aggregation',
+    subtitle: 'Mongoose & Aggregation',
     iconName: 'database',
     accentClass: 'text-[#2E3642]',
-    summary: 'Compound indexing, time-series collections, aggregation pipelines, and Mongoose modeling.',
-    yearsLabel: '2.5+ yrs',
+    summary:
+      'Handling schema design, CRUD operations, indexing, and aggregation pipelines with MongoDB and Mongoose.',
+    category: 'Databases',
   },
   {
     id: 'tailwind',
-    name: 'Tailwind',
-    subtitle: 'Design Systems',
+    name: 'Tailwind CSS',
+    subtitle: 'Responsive Styling',
     iconName: 'palette',
     accentClass: 'text-[#0071E3]',
-    summary: 'Tokenized scales, responsive bento grids, translucent glass surfaces, and dark contrast tuning.',
-    yearsLabel: '3+ yrs',
+    summary:
+      'Crafting responsive interfaces across mobile and desktop using Tailwind CSS, Bootstrap, HTML5, and CSS3.',
+    category: 'Frontend Development',
   },
   {
-    id: 'threejs',
-    name: 'Three.js',
-    subtitle: 'WebGL Scenes',
-    iconName: 'view_in_ar',
-    accentClass: 'text-[#5E5CE6]',
-    summary: 'PBR materials, lighting rigs, camera rails, and smooth interactive 3D product viewers.',
-    yearsLabel: '1.5+ yrs',
-  },
-  {
-    id: 'gsap',
-    name: 'GSAP',
-    subtitle: 'Scroll & Motion',
-    iconName: 'animation',
+    id: 'security',
+    name: 'JWT & OAuth',
+    subtitle: 'Auth, bcrypt & RBAC',
+    iconName: 'shield',
     accentClass: 'text-[#1D1D1F]',
-    summary: 'Timeline choreography, ScrollTrigger storytelling, and reduced-motion-safe transitions.',
-    yearsLabel: '2+ yrs',
+    summary:
+      'Securing protected routes with JWT access/refresh tokens, OAuth flows, bcrypt password hashing, and Role-Based Access Control.',
+    category: 'Authentication & Security',
+  },
+  {
+    id: 'tools',
+    name: 'Cloudinary & Docker',
+    subtitle: 'Git, Postman & Cloud',
+    iconName: 'cloud',
+    accentClass: 'text-[#0071E3]',
+    summary:
+      'Managing media storage on Cloudinary, API testing in Postman, version control with Git/GitHub, and basic Docker workflows.',
+    category: 'Tools',
+  },
+];
+
+export const SKILL_CATEGORIES: SkillCategoryGroup[] = [
+  {
+    id: 'languages',
+    title: 'Languages',
+    items: ['JavaScript', 'HTML5', 'CSS3'],
+  },
+  {
+    id: 'frontend',
+    title: 'Frontend Development',
+    items: [
+      'React.js',
+      'Redux Toolkit',
+      'Context API',
+      'Tailwind CSS',
+      'Bootstrap',
+      'Responsive Web Design',
+    ],
+  },
+  {
+    id: 'backend',
+    title: 'Backend Development',
+    items: ['Node.js', 'Express.js', 'RESTful API Development', 'MVC Architecture'],
+  },
+  {
+    id: 'databases',
+    title: 'Databases',
+    items: ['MongoDB', 'Mongoose'],
+  },
+  {
+    id: 'tools',
+    title: 'Tools',
+    items: ['Git', 'GitHub', 'Postman', 'VS Code', 'Cloudinary', 'Docker (basic)'],
+  },
+  {
+    id: 'auth',
+    title: 'Authentication & Security',
+    items: ['JWT Authentication', 'OAuth', 'bcrypt', 'Role-Based Access Control'],
   },
 ];
 
 export const ADVANTAGE_CARDS: AdvantageCard[] = [
   {
     id: 'clean-code',
-    title: 'Clean Code',
+    title: 'MVC & Clean Architecture',
     description:
-      'Predictable folder structures, typed API contracts, and modular React hooks that any teammate can read and extend on day one.',
+      'Structured Express.js controllers, Mongoose models, and modular React.js components with Swagger-documented APIs.',
     colSpan: 'col-span-12 lg:col-span-7',
     iconName: 'code_blocks',
     iconWrapperClass: 'bg-[#0071E3]/10 text-[#0071E3]',
@@ -302,43 +348,43 @@ export const ADVANTAGE_CARDS: AdvantageCard[] = [
     id: 'responsive-design',
     title: 'Responsive Design',
     description:
-      'Fluid CSS Grid layouts and touch-ready controls crafted with equal care for 390px mobile and 1440px desktop.',
+      'Fluid Tailwind CSS and Bootstrap interfaces crafted for seamless browsing across mobile and desktop viewports.',
     colSpan: 'col-span-12 lg:col-span-5',
     iconName: 'devices',
     iconWrapperClass: 'bg-[#F4C6D0]/50 text-[#1D1D1F]',
   },
   {
-    id: 'fast-performance',
-    title: 'Fast Performance',
+    id: 'security-first',
+    title: 'Auth & Security',
     description:
-      'Code-splitting, indexed MongoDB queries, and lean bundle budgets for sub-second First Contentful Paint.',
+      'JWT access/refresh tokens, OAuth, bcrypt hashing, and Role-Based Access Control baked into every protected route.',
     colSpan: 'col-span-12 md:col-span-4',
     iconName: 'speed',
     iconWrapperClass: 'bg-[#E8E36A]/50 text-[#1D1D1F]',
   },
   {
     id: 'api-design',
-    title: 'API Design',
+    title: 'Scalable REST & Real-Time APIs',
     description:
-      'RESTful Node & Express endpoints with schema validation, JWT auth, and clear error semantics.',
+      'Node.js and Express.js endpoints paired with MongoDB aggregations, Socket.io events, and Stripe/Razorpay payments.',
     colSpan: 'col-span-12 md:col-span-4',
     iconName: 'hub',
     iconWrapperClass: 'bg-[#5E5CE6]/15 text-[#5E5CE6]',
   },
   {
-    id: 'teamwork',
-    title: 'Teamwork',
+    id: 'cloud-media',
+    title: 'Cloud & Dev Tooling',
     description:
-      'Async-friendly PR reviews, clear commit history, and close pairing with designers and product leads.',
+      'Cloudinary media pipelines, Git/GitHub collaboration, Postman testing, Swagger docs, and AWS Cloud Practitioner fundamentals.',
     colSpan: 'col-span-12 md:col-span-4',
     iconName: 'groups',
     iconWrapperClass: 'bg-[#8EC5F0]/40 text-[#1D1D1F]',
   },
   {
-    id: 'internship-experience',
-    title: 'Internship Experience',
+    id: 'education-highlight',
+    title: 'B.E. in Computer Engineering · GTU (2023 – 2027)',
     description:
-      'Shipped production features in agile sprints—reducing API response times by 38% and building reusable React component libraries used across 3 client apps.',
+      'Pursuing Bachelor of Engineering at OM Engineering College, Gujarat Technological University (Junagadh) while shipping production MERN applications and earning AWS Cloud Practitioner certification.',
     colSpan: 'col-span-12',
     iconName: 'work_history',
     iconWrapperClass: 'bg-[#1D1D1F] text-white',
@@ -346,47 +392,65 @@ export const ADVANTAGE_CARDS: AdvantageCard[] = [
   },
 ];
 
+export const EDUCATION: EducationItem[] = [
+  {
+    id: 'om-engineering-gtu',
+    degree: 'Bachelor of Engineering (B.E.) in Computer Engineering',
+    institution: 'OM Engineering College',
+    university: 'Gujarat Technological University (GTU)',
+    location: 'Junagadh',
+    period: '2023 – 2027',
+    focusAreas: [
+      'Data Structures & Algorithms',
+      'Database Management Systems (MongoDB / SQL)',
+      'Web & Full-Stack Software Engineering',
+      'Computer Networks & Security',
+    ],
+  },
+];
+
 export const EXPERIENCES: ExperienceItem[] = [
   {
-    id: 'nexastack',
-    role: 'Full-Stack MERN Developer Intern',
-    period: 'May 2025 – Nov 2025',
-    companyAndLocation: 'NexaStack Labs · Remote',
+    id: 'mern-personal-projects',
+    role: 'Full Stack Developer (MERN)',
+    period: '2024 – Present',
+    companyAndLocation: 'Personal Projects',
     description:
-      'Built multi-tenant analytics dashboards in Next.js and Express, optimized MongoDB aggregation pipelines, and cut p95 endpoint latency by 38%.',
+      'Developed full-stack web applications using the MERN stack (MongoDB, Express.js, React.js, Node.js) with scalable REST APIs, JWT security, and third-party cloud integrations.',
     dotColorClass: 'bg-[#0071E3]',
     deliverables: [
-      'Refactored 14 MongoDB aggregation queries using covered compound indexes',
-      'Built typed Next.js dashboard tables with streaming server data',
-      'Automated integration tests in CI covering auth and billing webhooks',
+      'Developed full-stack web applications using MERN stack (MongoDB, Express.js, React.js, Node.js) with scalable REST APIs.',
+      'Designed REST APIs and implemented backend logic using Node.js and Express.js.',
+      'Implemented user authentication, JWT security, and role-based access control.',
+      'Managed database operations including CRUD operations, aggregation, and schema design using MongoDB.',
+      'Integrated third-party services such as Cloudinary for media storage and Swagger for API documentation.',
     ],
   },
+];
+
+export const ACHIEVEMENTS: AchievementItem[] = [
   {
-    id: 'studiokite',
-    role: 'Frontend Engineering Intern',
-    period: 'Dec 2024 – Apr 2025',
-    companyAndLocation: 'StudioKite Digital · Bengaluru',
-    description:
-      'Delivered interactive product showcases using React, Tailwind CSS, and GSAP scroll choreography while maintaining 98+ Lighthouse accessibility scores.',
-    dotColorClass: 'bg-[#2E3642]',
-    deliverables: [
-      'Authored a reusable 24-component Tailwind + React UI library across 3 client apps',
-      'Implemented reduced-motion-aware GSAP timelines and keyboard focus traps',
-      'Reduced bundle size by 31% through route-level dynamic imports',
-    ],
+    id: 'summer-of-code',
+    title: 'Summer of Code Finalist',
+    year: '2022',
+    detail: 'Selected as a Finalist for Summer of Code 2022.',
   },
   {
-    id: 'freelance',
-    role: 'Freelance Full-Stack Developer',
-    period: '2023 – 2024',
-    companyAndLocation: 'Independent · India',
-    description:
-      'Designed and deployed 6 custom MERN web applications for early-stage founders, integrating Stripe billing, OAuth, and automated CI/CD.',
-    dotColorClass: 'bg-[#D2D2D7]',
-    deliverables: [
-      'Shipped end-to-end MVPs from Figma wireframes to production VPS/Vercel deploys',
-      'Integrated Stripe subscriptions, OAuth 2.0 login, and transactional email flows',
-      'Maintained 99.9% uptime across client portals with structured error monitoring',
-    ],
+    id: 'hackathon-winner',
+    title: '1st Place — Hackathon Winner',
+    year: '2021',
+    detail: 'Won 1st Place at Hackathon 2021 for a blockchain-based voting system.',
+  },
+  {
+    id: 'aws-certified',
+    title: 'AWS Certified Cloud Practitioner',
+    year: 'Certified',
+    detail: 'Earned AWS Certified Cloud Practitioner certification.',
+  },
+  {
+    id: 'competitive-coding',
+    title: 'Top 1% Competitive Programmer',
+    year: 'Top 1%',
+    detail: 'Ranked in the top 1% on competitive coding platform.',
   },
 ];

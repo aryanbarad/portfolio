@@ -1,7 +1,15 @@
 import { useEffect, useState } from 'react';
-import { ArrowUpRight, Check, Minus, Plus, RefreshCw, X } from 'lucide-react';
+import {
+  ArrowUpRight,
+  Check,
+  Minus,
+  Plus,
+  RefreshCw,
+  Send,
+  X,
+} from 'lucide-react';
 import { type ProjectItem } from '../data/portfolioData';
-import { SmartImage } from './SmartImage';
+import { ProjectPreviewCanvas } from './ProjectPreviewCanvas';
 
 interface ProjectModalProps {
   project: ProjectItem | null;
@@ -11,113 +19,109 @@ interface ProjectModalProps {
 }
 
 function InteractiveLiveSandbox({ project }: { project: ProjectItem }) {
-  // CloudPulse state
-  const [region, setRegion] = useState<'us-east' | 'eu-west' | 'ap-south'>('ap-south');
-  const [burstMode, setBurstMode] = useState(false);
+  // Video Streaming Platform state
+  const [quality, setQuality] = useState<'480p' | '720p' | '1080p'>('1080p');
+  const [tokenVersion, setTokenVersion] = useState(1);
 
-  // Veloce state
-  const [finish, setFinish] = useState<'Silver' | 'Space Black' | 'Starlight'>('Silver');
-  const [cartQty, setCartQty] = useState(1);
+  // E-Commerce state
+  const [gateway, setGateway] = useState<'Stripe' | 'Razorpay'>('Razorpay');
+  const [cartQty, setCartQty] = useState(2);
 
-  // Orbit state
-  const [orbitPreset, setOrbitPreset] = useState<'Front' | 'Isometric' | 'Exploded'>('Isometric');
-  const [material, setMaterial] = useState<'Anodized' | 'Glass' | 'Matte'>('Anodized');
+  // Real-Time Chat state
+  const [room, setRoom] = useState<'#general' | '#mern-devs' | '#support'>('#mern-devs');
+  const [onlineStatus, setOnlineStatus] = useState(true);
+  const [chatInput, setChatInput] = useState('');
+  const [messages, setMessages] = useState<string[]>([
+    'Connected with JWT token verification.',
+    'Online presence & instant notifications active.',
+  ]);
 
-  // Monarch state
-  const [endpoint, setEndpoint] = useState<'/v1/telemetry' | '/v1/auth/rotate' | '/v1/orders'>('/v1/telemetry');
-  const [tokensLeft, setTokensLeft] = useState(48);
-  const [lastLatency, setLastLatency] = useState(11);
-  const [cacheStatus, setCacheStatus] = useState<'HIT' | 'MISS'>('HIT');
-
-  if (project.id === 'cloudpulse') {
-    const baseEvents = region === 'us-east' ? 14820 : region === 'eu-west' ? 11450 : 15310;
-    const eventsPerMin = burstMode ? Math.round(baseEvents * 1.42) : baseEvents;
-    const p95 = burstMode ? 245 : region === 'ap-south' ? 162 : 184;
+  if (project.id === 'video-streaming') {
+    const bitrate =
+      quality === '1080p' ? '4.8 Mbps' : quality === '720p' ? '2.4 Mbps' : '1.1 Mbps';
 
     return (
       <div className="p-6 rounded-2xl bg-[#1C1C1E] text-[#F5F5F7] border border-white/15 flex flex-col gap-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2">
-            {(['ap-south', 'us-east', 'eu-west'] as const).map((r) => (
+            {(['480p', '720p', '1080p'] as const).map((q) => (
               <button
-                key={r}
+                key={q}
                 type="button"
-                onClick={() => setRegion(r)}
+                onClick={() => setQuality(q)}
                 className={`px-3 py-1.5 rounded-full font-mono text-xs transition-colors cursor-pointer ${
-                  region === r
-                    ? 'bg-[#0071E3] text-white'
+                  quality === q
+                    ? 'bg-[#5E5CE6] text-white'
                     : 'bg-white/10 text-[#A1A1A6] hover:text-white'
                 }`}
               >
-                {r}
+                {q}
               </button>
             ))}
           </div>
+
           <button
             type="button"
-            onClick={() => setBurstMode((prev) => !prev)}
-            className={`px-3.5 py-1.5 rounded-full font-label text-xs font-medium transition-colors cursor-pointer ${
-              burstMode ? 'bg-[#E8E36A] text-[#1D1D1F]' : 'bg-white/10 text-white hover:bg-white/20'
-            }`}
+            onClick={() => setTokenVersion((v) => v + 1)}
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#0071E3] hover:bg-[#0077ED] text-white text-xs font-medium transition-colors cursor-pointer"
           >
-            {burstMode ? 'Burst Load Active' : 'Simulate Traffic Burst'}
+            <RefreshCw className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>Rotate JWT Refresh Token</span>
           </button>
         </div>
 
         <div className="grid grid-cols-3 gap-4">
           <div className="p-4 rounded-xl bg-white/5 border border-white/10">
-            <div className="text-xs text-[#A1A1A6]">Events / min</div>
-            <div className="mt-1 font-mono text-xl font-semibold tabular-nums">
-              {eventsPerMin.toLocaleString()}
+            <div className="text-xs text-[#A1A1A6]">Cloudinary Stream</div>
+            <div className="mt-1 font-mono text-lg font-semibold tabular-nums">{bitrate}</div>
+          </div>
+          <div className="p-4 rounded-xl bg-white/5 border border-white/10">
+            <div className="text-xs text-[#A1A1A6]">Protected Route</div>
+            <div className="mt-1 font-mono text-lg font-semibold text-[#8EC5F0]">
+              JWT v{tokenVersion}
             </div>
           </div>
           <div className="p-4 rounded-xl bg-white/5 border border-white/10">
-            <div className="text-xs text-[#A1A1A6]">Stream p95</div>
-            <div className="mt-1 font-mono text-xl font-semibold tabular-nums">{p95} ms</div>
-          </div>
-          <div className="p-4 rounded-xl bg-white/5 border border-white/10">
-            <div className="text-xs text-[#A1A1A6]">MongoDB Buffers</div>
-            <div className="mt-1 font-mono text-xl font-semibold tabular-nums">
-              {burstMode ? '99.4% flush' : '100% flush'}
-            </div>
+            <div className="text-xs text-[#A1A1A6]">MongoDB Lookup</div>
+            <div className="mt-1 font-mono text-lg font-semibold tabular-nums">14 ms</div>
           </div>
         </div>
       </div>
     );
   }
 
-  if (project.id === 'veloce') {
-    const unitPrice = 249;
+  if (project.id === 'ecommerce') {
+    const unitPrice = 2499;
     return (
       <div className="p-6 rounded-2xl bg-[#F5F5F7] border border-[#D2D2D7] flex flex-col gap-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <div className="font-title text-lg font-semibold text-[#1D1D1F]">
-              Veloce Studio Monitor Arm
+              MERN Store Cart &amp; Checkout
             </div>
             <div className="text-sm text-[#6E6E73]">
-              Machined aluminum · {finish} finish
+              Redux Toolkit cart state · Payment via {gateway}
             </div>
           </div>
           <div className="font-mono text-xl font-semibold text-[#1D1D1F] tabular-nums">
-            ${(unitPrice * cartQty).toLocaleString()}
+            ₹{(unitPrice * cartQty).toLocaleString('en-IN')}
           </div>
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-2">
-            {(['Silver', 'Space Black', 'Starlight'] as const).map((color) => (
+            {(['Razorpay', 'Stripe'] as const).map((provider) => (
               <button
-                key={color}
+                key={provider}
                 type="button"
-                onClick={() => setFinish(color)}
+                onClick={() => setGateway(provider)}
                 className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer ${
-                  finish === color
+                  gateway === provider
                     ? 'bg-[#1D1D1F] text-white'
                     : 'bg-white border border-[#D2D2D7] text-[#1D1D1F]'
                 }`}
               >
-                {color}
+                {provider} Checkout
               </button>
             ))}
           </div>
@@ -146,117 +150,73 @@ function InteractiveLiveSandbox({ project }: { project: ProjectItem }) {
     );
   }
 
-  if (project.id === 'orbit') {
-    const rotation =
-      orbitPreset === 'Front'
-        ? 'rotate-0 scale-100'
-        : orbitPreset === 'Isometric'
-        ? 'rotate-12 scale-105'
-        : '-rotate-12 scale-110';
-    const boxSurface =
-      material === 'Anodized'
-        ? 'from-[#D2D2D7] to-[#6E6E73]'
-        : material === 'Glass'
-        ? 'from-[#8EC5F0]/80 to-[#5E5CE6]/70'
-        : 'from-[#2E3642] to-[#1C1C1E]';
-
-    return (
-      <div className="p-6 rounded-2xl bg-[#1C1C1E] text-white border border-white/15 flex flex-col gap-5">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-2">
-            {(['Front', 'Isometric', 'Exploded'] as const).map((preset) => (
-              <button
-                key={preset}
-                type="button"
-                onClick={() => setOrbitPreset(preset)}
-                className={`px-3 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer ${
-                  orbitPreset === preset
-                    ? 'bg-[#E8E36A] text-[#1D1D1F]'
-                    : 'bg-white/10 text-white hover:bg-white/20'
-                }`}
-              >
-                {preset}
-              </button>
-            ))}
-          </div>
-          <div className="flex items-center gap-2">
-            {(['Anodized', 'Glass', 'Matte'] as const).map((mat) => (
-              <button
-                key={mat}
-                type="button"
-                onClick={() => setMaterial(mat)}
-                className={`px-3 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer ${
-                  material === mat
-                    ? 'bg-[#0071E3] text-white'
-                    : 'bg-white/10 text-[#A1A1A6] hover:text-white'
-                }`}
-              >
-                {mat}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <div className="h-36 rounded-xl bg-black/50 border border-white/10 flex items-center justify-center overflow-hidden">
-          <div
-            className={`w-24 h-24 rounded-2xl bg-gradient-to-br ${boxSurface} border border-white/30 shadow-2xl transition-all duration-300 ${rotation}`}
-          />
-        </div>
-      </div>
-    );
-  }
-
-  // Monarch API Gateway
-  const handleSendTestRequest = () => {
-    setTokensLeft((t) => (t > 1 ? t - 1 : 50));
-    const nextCache = Math.random() > 0.25 ? 'HIT' : 'MISS';
-    setCacheStatus(nextCache);
-    setLastLatency(nextCache === 'HIT' ? 8 + Math.floor(Math.random() * 6) : 34 + Math.floor(Math.random() * 14));
+  // Real-Time Chat Application
+  const handleSendChat = () => {
+    const trimmed = chatInput.trim();
+    if (!trimmed) return;
+    setMessages((prev) => [...prev.slice(-3), `[${room}] You: ${trimmed}`]);
+    setChatInput('');
   };
 
   return (
-    <div className="p-6 rounded-2xl bg-[#1C1C1E] text-white border border-white/15 flex flex-col gap-5">
+    <div className="p-6 rounded-2xl bg-[#1C1C1E] text-white border border-white/15 flex flex-col gap-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2">
-          {(['/v1/telemetry', '/v1/auth/rotate', '/v1/orders'] as const).map((route) => (
+          {(['#general', '#mern-devs', '#support'] as const).map((r) => (
             <button
-              key={route}
+              key={r}
               type="button"
-              onClick={() => setEndpoint(route)}
+              onClick={() => setRoom(r)}
               className={`px-3 py-1.5 rounded-full font-mono text-xs transition-colors cursor-pointer ${
-                endpoint === route
-                  ? 'bg-[#5E5CE6] text-white'
+                room === r
+                  ? 'bg-[#E8E36A] text-[#1D1D1F] font-semibold'
                   : 'bg-white/10 text-[#A1A1A6] hover:text-white'
               }`}
             >
-              {route}
+              {r}
             </button>
           ))}
         </div>
 
         <button
           type="button"
-          onClick={handleSendTestRequest}
-          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#0071E3] hover:bg-[#0077ED] text-white text-xs font-medium cursor-pointer"
+          onClick={() => setOnlineStatus((prev) => !prev)}
+          className="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-xs font-mono text-[#8EC5F0] cursor-pointer"
         >
-          <RefreshCw className="w-3.5 h-3.5" aria-hidden="true" />
-          <span>Send Request</span>
+          Status: {onlineStatus ? 'Online (Socket.io)' : 'Away'}
         </button>
       </div>
 
-      <div className="grid grid-cols-3 gap-4">
-        <div className="p-4 rounded-xl bg-white/5 border border-white/10">
-          <div className="text-xs text-[#A1A1A6]">Redis Cache</div>
-          <div className="mt-1 font-mono text-lg font-semibold">{cacheStatus}</div>
-        </div>
-        <div className="p-4 rounded-xl bg-white/5 border border-white/10">
-          <div className="text-xs text-[#A1A1A6]">Gateway Latency</div>
-          <div className="mt-1 font-mono text-lg font-semibold tabular-nums">{lastLatency} ms</div>
-        </div>
-        <div className="p-4 rounded-xl bg-white/5 border border-white/10">
-          <div className="text-xs text-[#A1A1A6]">Bucket Tokens</div>
-          <div className="mt-1 font-mono text-lg font-semibold tabular-nums">{tokensLeft} / 50</div>
-        </div>
+      <div className="p-3.5 rounded-xl bg-white/5 border border-white/10 flex flex-col gap-1.5 font-mono text-xs">
+        {messages.map((msg, i) => (
+          <div key={`${msg}-${i}`} className="text-[#F5F5F7]">
+            {msg}
+          </div>
+        ))}
+      </div>
+
+      <div className="flex items-center gap-2">
+        <input
+          type="text"
+          value={chatInput}
+          onChange={(e) => setChatInput(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter') {
+              e.preventDefault();
+              handleSendChat();
+            }
+          }}
+          placeholder={`Send an instant message to ${room}...`}
+          className="flex-1 px-4 py-2 rounded-full bg-white/10 border border-white/15 text-sm text-white placeholder-[#A1A1A6] focus:outline-none focus:border-[#0071E3]"
+        />
+        <button
+          type="button"
+          onClick={handleSendChat}
+          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#0071E3] hover:bg-[#0077ED] text-white text-xs font-medium cursor-pointer"
+        >
+          <Send className="w-3.5 h-3.5" aria-hidden="true" />
+          <span>Send</span>
+        </button>
       </div>
     </div>
   );
@@ -353,26 +313,14 @@ export function ProjectModal({
         {mode === 'live-demo' ? (
           <div className="flex flex-col gap-4">
             <InteractiveLiveSandbox project={project} />
-            <div className="overflow-hidden rounded-2xl border border-[#D2D2D7]/60 bg-[#F5F5F7] aspect-video">
-              <SmartImage
-                src={project.imageUrl}
-                alt={project.imageAlt}
-                title={project.title}
-                accentColor={project.accentColor}
-                className="w-full h-full object-cover"
-              />
+            <div className="overflow-hidden rounded-2xl border border-[#D2D2D7]/60 bg-[#1C1C1E] aspect-video">
+              <ProjectPreviewCanvas project={project} />
             </div>
           </div>
         ) : (
           <div className="flex flex-col gap-6">
-            <div className="overflow-hidden rounded-2xl border border-[#D2D2D7]/60 bg-[#F5F5F7] aspect-video">
-              <SmartImage
-                src={project.imageUrl}
-                alt={project.imageAlt}
-                title={project.title}
-                accentColor={project.accentColor}
-                className="w-full h-full object-cover"
-              />
+            <div className="overflow-hidden rounded-2xl border border-[#D2D2D7]/60 bg-[#1C1C1E] aspect-video">
+              <ProjectPreviewCanvas project={project} />
             </div>
 
             <div className="grid grid-cols-3 gap-4">
@@ -382,7 +330,7 @@ export function ProjectModal({
                   className="p-4 rounded-2xl bg-[#F5F5F7] border border-[#D2D2D7]/50"
                 >
                   <div className="text-xs text-[#6E6E73]">{metric.label}</div>
-                  <div className="mt-1 font-mono text-lg sm:text-xl font-semibold text-[#1D1D1F] tabular-nums">
+                  <div className="mt-1 font-mono text-base sm:text-lg font-semibold text-[#1D1D1F] tabular-nums">
                     {metric.value}
                   </div>
                 </div>
@@ -408,7 +356,7 @@ export function ProjectModal({
 
             <div className="flex flex-col gap-2.5">
               <h3 className="font-title text-sm font-semibold text-[#1D1D1F]">
-                Engineering Highlights
+                Key Resume Highlights
               </h3>
               <ul className="flex flex-col gap-2">
                 {project.caseStudy.highlights.map((item) => (
@@ -423,9 +371,14 @@ export function ProjectModal({
         )}
 
         <div className="pt-4 border-t border-[#D2D2D7]/60 flex flex-wrap items-center justify-between gap-4">
-          <div className="font-mono text-xs text-[#6E6E73]">
-            Role: <span className="text-[#1D1D1F] font-medium">{project.caseStudy.role}</span>
-          </div>
+          <a
+            href={project.githubUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="font-mono text-xs text-[#0066CC] hover:underline"
+          >
+            View repository on GitHub ({project.githubUrl.replace('https://', '')})
+          </a>
           <button
             type="button"
             onClick={() => onDiscussProject(project.title)}
