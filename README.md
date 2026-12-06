@@ -104,9 +104,9 @@ I'm **Barad Aryan**, a Full-Stack MERN developer who builds web applications wit
 ## 📬 Contact
 
 - 🌐 Portfolio: [aryan-studio.ai.studio](https://aryan-studio.ai.studio)
-- 💼 LinkedIn: [your-linkedin](https://linkedin.com/in/your-handle)
-- 🐙 GitHub: [@your-username](https://github.com/your-username)
-- 📧 Email: your-email@example.com
+- 💼 LinkedIn: [aryan barad](https://linkedin.com/in/aryan-barad)
+- 🐙 GitHub: [@aryanbarad](https://github.com/aryan-barad)
+- 📧 Email: aryanbarad94@gmail.com
 
 ---
 
