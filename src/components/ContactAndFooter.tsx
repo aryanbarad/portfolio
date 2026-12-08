@@ -205,15 +205,20 @@ export function ContactAndFooter({ nameInputRef, onNavigate }: ContactAndFooterP
       <section id="contact" className="relative overflow-hidden bg-[#F5F5F7] py-20 lg:py-28">
         <div
           aria-hidden="true"
+          data-gsap="parallax-orb"
           className="pointer-events-none absolute -bottom-16 left-1/4 w-96 h-96 rounded-full bg-[#8EC5F0]/35 blur-3xl"
         />
         <div
           aria-hidden="true"
+          data-gsap="parallax-orb"
           className="pointer-events-none absolute top-12 right-1/4 w-80 h-80 rounded-full bg-[#F4C6D0]/35 blur-3xl"
         />
 
         <div className="relative z-10 max-w-4xl mx-auto px-6">
-          <div className="flex flex-col items-center text-center gap-3 mb-12">
+          <div
+            data-gsap="section-header"
+            className="flex flex-col items-center text-center gap-3 mb-12"
+          >
             <span className="font-label text-xs font-semibold tracking-wider uppercase text-[#6E6E73]">
               Contact
             </span>
@@ -227,7 +232,10 @@ export function ContactAndFooter({ nameInputRef, onNavigate }: ContactAndFooterP
 
           <div className="grid md:grid-cols-2 gap-8 items-start">
             {/* Left: Web3Forms Contact Card */}
-            <div className="p-6 sm:p-8 rounded-[32px] bg-white/75 backdrop-blur-2xl border border-white shadow-lg">
+            <div
+              data-gsap="reveal-left"
+              className="p-6 sm:p-8 rounded-[32px] bg-white/75 backdrop-blur-2xl border border-white shadow-lg"
+            >
               <form onSubmit={handleSubmit} noValidate className="space-y-5">
                 <div className="space-y-1.5">
                   <label
@@ -343,7 +351,7 @@ export function ContactAndFooter({ nameInputRef, onNavigate }: ContactAndFooterP
             </div>
 
             {/* Right: Direct Contact Cards */}
-            <div className="space-y-6">
+            <div data-gsap="reveal-right" className="space-y-6">
               <div className="p-6 rounded-[28px] bg-white/75 hover:bg-white/90 backdrop-blur-2xl border border-white shadow-md hover:shadow-lg transition-all">
                 <div className="flex items-center justify-between gap-4">
                   <div className="flex items-center gap-4 min-w-0">

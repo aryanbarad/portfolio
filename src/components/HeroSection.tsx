@@ -21,28 +21,42 @@ export function HeroSection({
       {/* Ambient blurred orbs behind dark glass */}
       <div
         aria-hidden="true"
+        data-gsap="parallax-orb"
         className="pointer-events-none absolute -top-24 left-1/4 w-96 h-96 rounded-full bg-[#8EC5F0]/20 blur-3xl"
       />
       <div
         aria-hidden="true"
+        data-gsap="parallax-orb"
         className="pointer-events-none absolute top-32 right-1/4 w-96 h-96 rounded-full bg-[#5E5CE6]/25 blur-3xl"
       />
 
       <div className="relative z-10 max-w-5xl mx-auto px-6 flex flex-col items-center text-center gap-6">
-        <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-xl border border-white/15 font-label text-xs font-semibold tracking-wider uppercase text-[#8EC5F0]">
+        <span
+          data-gsap="hero-item"
+          className="inline-flex items-center px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-xl border border-white/15 font-label text-xs font-semibold tracking-wider uppercase text-[#8EC5F0]"
+        >
           Full-Stack MERN Engineer
         </span>
 
-        <h1 className="font-display text-4xl sm:text-5xl lg:text-[64px] lg:leading-[68px] font-bold tracking-[-0.025em] text-[#F5F5F7] text-balance max-w-4xl">
+        <h1
+          data-gsap="hero-item"
+          className="font-display text-4xl sm:text-5xl lg:text-[64px] lg:leading-[68px] font-bold tracking-[-0.025em] text-[#F5F5F7] text-balance max-w-4xl"
+        >
           Hi, I&apos;m Barad Aryan. I build full-stack web experiences.
         </h1>
 
-        <p className="font-body text-base sm:text-lg leading-7 text-[#A1A1A6] text-pretty max-w-2xl">
+        <p
+          data-gsap="hero-item"
+          className="font-body text-base sm:text-lg leading-7 text-[#A1A1A6] text-pretty max-w-2xl"
+        >
           Architecting fast, accessible React.js &amp; Redux Toolkit interfaces backed by resilient
           Node.js, Express.js, and MongoDB REST APIs.
         </p>
 
-        <div className="flex flex-wrap items-center justify-center gap-6 pt-1">
+        <div
+          data-gsap="hero-item"
+          className="flex flex-wrap items-center justify-center gap-6 pt-1"
+        >
           <button
             type="button"
             onClick={onViewProjects}
@@ -62,7 +76,10 @@ export function HeroSection({
         </div>
 
         {/* 3D Floating Glass Laptop Stage */}
-        <div className="hero-device-stage relative mt-6 w-full max-w-[760px] pt-8 pb-12">
+        <div
+          data-gsap="hero-stage"
+          className="hero-device-stage relative mt-6 w-full max-w-[760px] pt-8 pb-12"
+        >
           <div className="hidden sm:block absolute top-[8%] -right-[1%] z-20 px-4 py-2 rounded-full text-[13px] font-semibold text-[#F5F5F7] bg-white/10 backdrop-blur-xl border border-white/25 shadow-[0_14px_30px_-12px_rgba(0,0,0,0.6)] pointer-events-none">
             React
           </div>

@@ -1,3 +1,6 @@
+import { useEffect, useRef } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowUpRight, ChevronRight } from 'lucide-react';
 import {
   FILTER_OPTIONS,
@@ -22,10 +25,43 @@ export function ProjectsSection({
   onSelectLiveDemo,
   highlightedSkill,
 }: ProjectsSectionProps) {
+  const gridRef = useRef<HTMLDivElement | null>(null);
+  const hasMountedRef = useRef(false);
+
   const filteredProjects =
     activeFilter === 'all'
       ? PROJECTS
       : PROJECTS.filter((project) => project.category === activeFilter);
+
+  useEffect(() => {
+    if (!hasMountedRef.current) {
+      hasMountedRef.current = true;
+      return;
+    }
+
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const grid = gridRef.current;
+
+    if (!prefersReducedMotion && grid) {
+      const cards = grid.querySelectorAll<HTMLElement>('[data-gsap="stagger-card"]');
+      if (cards.length > 0) {
+        gsap.fromTo(
+          cards,
+          { y: 20, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.45,
+            stagger: 0.07,
+            ease: 'power2.out',
+            clearProps: 'transform,opacity',
+          }
+        );
+      }
+    }
+
+    ScrollTrigger.refresh();
+  }, [activeFilter]);
 
   return (
     <section
@@ -35,19 +71,25 @@ export function ProjectsSection({
       {/* Ambient color orbs behind light glass */}
       <div
         aria-hidden="true"
+        data-gsap="parallax-orb"
         className="pointer-events-none absolute top-24 -left-24 w-96 h-96 rounded-full bg-[#8EC5F0]/35 blur-3xl"
       />
       <div
         aria-hidden="true"
+        data-gsap="parallax-orb"
         className="pointer-events-none absolute bottom-16 right-0 w-96 h-96 rounded-full bg-[#F4C6D0]/40 blur-3xl"
       />
       <div
         aria-hidden="true"
+        data-gsap="parallax-orb"
         className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 w-80 h-80 rounded-full bg-[#5E5CE6]/20 blur-3xl"
       />
 
       <div className="relative z-10 max-w-6xl mx-auto px-6 flex flex-col gap-8">
-        <div className="flex flex-col items-center text-center gap-4">
+        <div
+          data-gsap="section-header"
+          className="flex flex-col items-center text-center gap-4"
+        >
           <span className="font-label text-xs font-semibold tracking-wider uppercase text-[#6E6E73]">
             Selected Builds
           </span>
@@ -64,6 +106,7 @@ export function ProjectsSection({
         <div
           role="group"
           aria-label="Filter projects by category"
+          data-gsap="reveal-up"
           className="flex flex-wrap items-center justify-center gap-3"
         >
           {FILTER_OPTIONS.map((option) => {
@@ -94,6 +137,8 @@ export function ProjectsSection({
 
         {/* Project Cards Grid */}
         <div
+          ref={gridRef}
+          data-gsap="stagger-group"
           className={`grid grid-cols-1 gap-6 items-stretch ${
             filteredProjects.length === 1
               ? 'max-w-2xl mx-auto w-full'
@@ -112,6 +157,7 @@ export function ProjectsSection({
             return (
               <article
                 key={project.id}
+                data-gsap="stagger-card"
                 className={`h-full p-6 rounded-[32px] bg-white/65 hover:bg-white/85 backdrop-blur-2xl border shadow-lg flex flex-col justify-between gap-5 transition-all duration-200 hover:-translate-y-1 ${
                   matchesHighlightedSkill
                     ? 'border-[#0071E3] ring-2 ring-[#0071E3]/20'

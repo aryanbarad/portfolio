@@ -50,15 +50,20 @@ export function AboutAndExperience({ onViewTimeline }: AboutAndExperienceProps) 
       <section id="about" className="relative overflow-hidden bg-[#F5F5F7] py-20 lg:py-28">
         <div
           aria-hidden="true"
+          data-gsap="parallax-orb"
           className="pointer-events-none absolute top-16 left-1/3 w-96 h-96 rounded-full bg-[#5E5CE6]/15 blur-3xl"
         />
         <div
           aria-hidden="true"
+          data-gsap="parallax-orb"
           className="pointer-events-none absolute bottom-12 right-1/4 w-96 h-96 rounded-full bg-[#E8E36A]/25 blur-3xl"
         />
 
         <div className="relative z-10 max-w-6xl mx-auto px-6 flex flex-col gap-8">
-          <div className="flex flex-col items-center text-center gap-4">
+          <div
+            data-gsap="section-header"
+            className="flex flex-col items-center text-center gap-4"
+          >
             <span className="font-label text-xs font-semibold tracking-wider uppercase text-[#2E3642]">
               Engineering Craft
             </span>
@@ -67,12 +72,16 @@ export function AboutAndExperience({ onViewTimeline }: AboutAndExperienceProps) 
             </h2>
           </div>
 
-          <div className="grid grid-cols-12 gap-6 items-stretch">
+          <div
+            data-gsap="stagger-group"
+            className="grid grid-cols-12 gap-6 items-stretch"
+          >
             {ADVANTAGE_CARDS.map((card) => {
               if (card.isWide) {
                 return (
                   <article
                     key={card.id}
+                    data-gsap="stagger-card"
                     className={`${card.colSpan} h-full p-8 rounded-[32px] bg-white/65 hover:bg-white/85 backdrop-blur-2xl border border-white shadow-lg flex flex-col md:flex-row md:items-center justify-between gap-6 transition-all duration-200 hover:-translate-y-1`}
                   >
                     <div className="flex items-start sm:items-center gap-5">
@@ -106,6 +115,7 @@ export function AboutAndExperience({ onViewTimeline }: AboutAndExperienceProps) 
               return (
                 <article
                   key={card.id}
+                  data-gsap="stagger-card"
                   className={`${card.colSpan} h-full p-8 rounded-[32px] bg-white/65 hover:bg-white/85 backdrop-blur-2xl border border-white shadow-lg flex flex-col justify-between gap-4 transition-all duration-200 hover:-translate-y-1`}
                 >
                   <div className="flex items-center gap-4">
@@ -132,13 +142,17 @@ export function AboutAndExperience({ onViewTimeline }: AboutAndExperienceProps) 
       <section id="experience" className="relative overflow-hidden bg-white py-20 lg:py-28">
         <div
           aria-hidden="true"
+          data-gsap="parallax-orb"
           className="pointer-events-none absolute top-20 right-1/3 w-96 h-96 rounded-full bg-[#8EC5F0]/20 blur-3xl"
         />
 
         <div className="relative z-10 max-w-4xl mx-auto px-6 flex flex-col gap-12">
           {/* Education Block */}
           <div id="education" className="flex flex-col gap-6">
-            <div className="flex flex-col items-center text-center gap-3">
+            <div
+              data-gsap="section-header"
+              className="flex flex-col items-center text-center gap-3"
+            >
               <span className="font-label text-xs font-semibold tracking-wider uppercase text-[#6E6E73]">
                 Academic Background
               </span>
@@ -150,6 +164,7 @@ export function AboutAndExperience({ onViewTimeline }: AboutAndExperienceProps) 
             {EDUCATION.map((edu) => (
               <article
                 key={edu.id}
+                data-gsap="reveal-up"
                 className="p-7 sm:p-8 rounded-[32px] bg-[#F5F5F7]/80 hover:bg-white/95 backdrop-blur-xl border border-[#D2D2D7]/60 shadow-sm flex flex-col gap-4 transition-all duration-200"
               >
                 <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
@@ -192,7 +207,10 @@ export function AboutAndExperience({ onViewTimeline }: AboutAndExperienceProps) 
 
           {/* Experience Timeline */}
           <div className="flex flex-col gap-6">
-            <div className="flex flex-col items-center text-center gap-3">
+            <div
+              data-gsap="section-header"
+              className="flex flex-col items-center text-center gap-3"
+            >
               <span className="font-label text-xs font-semibold tracking-wider uppercase text-[#6E6E73]">
                 Journey
               </span>
@@ -207,6 +225,7 @@ export function AboutAndExperience({ onViewTimeline }: AboutAndExperienceProps) 
                 return (
                   <article
                     key={item.id}
+                    data-gsap="reveal-up"
                     className="relative p-7 sm:p-8 rounded-[32px] bg-[#F5F5F7]/70 hover:bg-white/90 backdrop-blur-xl border border-[#D2D2D7]/50 shadow-sm flex flex-col gap-2 transition-all duration-200 hover:-translate-y-0.5"
                   >
                     <span
@@ -270,7 +289,10 @@ export function AboutAndExperience({ onViewTimeline }: AboutAndExperienceProps) 
 
           {/* Achievements Grid from Resume */}
           <div className="flex flex-col gap-6 pt-2">
-            <div className="flex flex-col items-center text-center gap-2">
+            <div
+              data-gsap="section-header"
+              className="flex flex-col items-center text-center gap-2"
+            >
               <span className="font-label text-xs font-semibold tracking-wider uppercase text-[#6E6E73]">
                 Recognition &amp; Certifications
               </span>
@@ -279,10 +301,11 @@ export function AboutAndExperience({ onViewTimeline }: AboutAndExperienceProps) 
               </h3>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div data-gsap="stagger-group" className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {ACHIEVEMENTS.map((achievement) => (
                 <div
                   key={achievement.id}
+                  data-gsap="stagger-card"
                   className="p-5 rounded-3xl bg-[#F5F5F7]/70 border border-[#D2D2D7]/50 flex items-start gap-3.5"
                 >
                   <span className="w-10 h-10 rounded-2xl bg-white border border-[#D2D2D7]/50 text-[#0071E3] flex items-center justify-center shrink-0">

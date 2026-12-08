@@ -13,6 +13,7 @@ import {
   type ProjectItem,
   type SkillItem,
 } from './data/portfolioData';
+import { usePortfolioScrollAnimations } from './hooks/usePortfolioScrollAnimations';
 
 export default function App() {
   const [activeSection, setActiveSection] = useState<string>('home');
@@ -22,7 +23,10 @@ export default function App() {
   const [modalMode, setModalMode] = useState<'case-study' | 'live-demo'>('case-study');
   const [resumeOpen, setResumeOpen] = useState(false);
 
+  const pageRef = useRef<HTMLDivElement | null>(null);
   const contactNameRef = useRef<HTMLInputElement | null>(null);
+
+  usePortfolioScrollAnimations(pageRef);
 
   const scrollToSection = (id: string) => {
     setActiveSection(id);
@@ -73,7 +77,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F5F5F7] text-[#1D1D1F]">
+    <div ref={pageRef} className="min-h-screen flex flex-col bg-[#F5F5F7] text-[#1D1D1F]">
       <Navbar activeSection={activeSection} onNavigate={scrollToSection} />
 
       <main className="flex-1">

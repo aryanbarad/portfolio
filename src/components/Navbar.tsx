@@ -113,6 +113,13 @@ export function Navbar({ activeSection, onNavigate }: NavbarProps) {
           ))}
         </nav>
       )}
+
+      {/* GSAP ScrollTrigger Progress Bar */}
+      <div
+        aria-hidden="true"
+        data-gsap="scroll-progress"
+        className="pointer-events-none absolute bottom-0 left-0 h-[2px] w-full origin-left scale-x-0 bg-gradient-to-r from-[#0071E3] via-[#5E5CE6] to-[#8EC5F0]"
+      />
     </header>
   );
 }

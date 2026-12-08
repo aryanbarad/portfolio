@@ -65,15 +65,20 @@ export function SkillsSection({
     <section id="skills" className="relative overflow-hidden bg-white py-20 lg:py-28">
       <div
         aria-hidden="true"
+        data-gsap="parallax-orb"
         className="pointer-events-none absolute top-12 right-1/4 w-96 h-96 rounded-full bg-[#F0E6D2]/60 blur-3xl"
       />
       <div
         aria-hidden="true"
+        data-gsap="parallax-orb"
         className="pointer-events-none absolute bottom-12 left-1/4 w-80 h-80 rounded-full bg-[#8EC5F0]/25 blur-3xl"
       />
 
       <div className="relative z-10 max-w-6xl mx-auto px-6 flex flex-col gap-10">
-        <div className="flex flex-col items-center text-center gap-4">
+        <div
+          data-gsap="section-header"
+          className="flex flex-col items-center text-center gap-4"
+        >
           <span className="font-label text-xs font-semibold tracking-wider uppercase text-[#6E6E73]">
             Technical Skills
           </span>
@@ -87,7 +92,10 @@ export function SkillsSection({
         </div>
 
         {/* Interactive 8-Card Core Stack Grid */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+        <div
+          data-gsap="stagger-group"
+          className="grid grid-cols-2 lg:grid-cols-4 gap-6 items-stretch"
+        >
           {SKILLS.map((skill) => {
             const isSelected = selectedSkillId === skill.id;
             return (
@@ -95,6 +103,7 @@ export function SkillsSection({
                 key={skill.id}
                 type="button"
                 aria-pressed={isSelected}
+                data-gsap="stagger-card"
                 onClick={() => onSelectSkill(isSelected ? null : skill)}
                 className={`h-full p-6 rounded-3xl backdrop-blur-xl border shadow-sm flex flex-col items-center text-center justify-center gap-3 transition-all duration-200 hover:-translate-y-1 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3] ${
                   isSelected
@@ -156,10 +165,14 @@ export function SkillsSection({
         )}
 
         {/* Complete Categorized Technical Skills Breakdown from Resume */}
-        <div className="pt-4 border-t border-[#D2D2D7]/50 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div
+          data-gsap="stagger-group"
+          className="pt-4 border-t border-[#D2D2D7]/50 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+        >
           {SKILL_CATEGORIES.map((group) => (
             <div
               key={group.id}
+              data-gsap="stagger-card"
               className="p-6 rounded-3xl bg-[#F5F5F7]/65 border border-[#D2D2D7]/50 flex flex-col gap-2.5"
             >
               <h3 className="font-title text-base font-semibold text-[#1D1D1F]">{group.title}</h3>
